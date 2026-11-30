@@ -1,46 +1,52 @@
 # 02. Izvietošanas risinājuma izvēle
 
-**Statuss:** nav veikts. **Izpildītājs:** vēl nav piešķirts.
+**Statuss:** veikts; Python izvēle pieņemta ar precizējumiem.
+
+**Pieņemtais lēmums:** lokālajam stendam saglabāt Python/PowerShell risinājumu. AI ieteikums pieņemts pēc tehnisko vispārinājumu precizēšanas; Docker un Linux VM šī stenda pašreizējām prasībām neieviešam.
+
+**Sarunas izpildītājs:** vēl jānorāda faktiskais grupas dalībnieks. Izvērtējuma dokumentēšanā izmantota Codex palīdzība.
 
 ## Mērķis
 
-Salīdzināt izvietošanas variantus pēc konkrētiem ierobežojumiem.
+Salīdzināt Python HTTP serveri, Linux virtuālo mašīnu un Docker konteineru vienam lokālam Windows stendam un pieņemt pamatotu izvietošanas lēmumu.
 
-## Priekšnosacījumi
+## Faktiski izmantotie materiāli
 
-01-planning prasības; salīdzinājums nav obligāti jārealizē visos trīs variantos.
+- [prompt.md](prompt.md) — saglabātā uzvedne ar vienādiem salīdzināšanas kritērijiem.
+- [response.md](response.md) — pilns sākotnējais Claude atbildes teksts bez labojumiem.
+- [evidence/2.PNG](evidence/2.PNG) — uzvedne, atbildes sākums un saskarnes etiķete **Sonnet 5.5**, režīms **Medium**.
+- [evidence/verification.md](evidence/verification.md) — prasību vērtējums, dokumentācijas pārbaude, precizējumi un izvēles pamatojums.
 
-## Izpildes kārtība
+## Veiktā pārbaude
 
-1. Fiksēt izmantotā stenda Git komitu, Python/PowerShell versiju un eksperimenta apstākļus.
-2. Sagatavot ievaddatus, pārskatīt `prompt.md` un tajā saglabāt precīzi nosūtīto uzvedni.
-3. Nosūtīt uzvedni izvēlētajam AI rīkam. Pierakstīt rīku, modeli (ja redzams) un izpildes datumu.
-4. Pilno sākotnējo atbildi saglabāt `response.md`, pirms labojumiem.
-5. Pārskatīt komandas un izpildīt tikai paredzētajā testa vidē. Iegūto kodu var pievienot šai mapei kā `solution.ps1`; kļūdaino sākotnējo variantu nedrīkst pazaudēt.
-6. Veikt zemāk norādītās pārbaudes, pierakstīt labojumus un saglabāt reālus pierādījumus `evidence/`.
-7. Aizpildīt rezultāta un secinājumu sadaļas. Tikai tad mainīt statusu.
+Izlasīta Claude atbilde, pārbaudīts ekrānuzņēmums un galvenie tehniskie apgalvojumi salīdzināti ar Python, Docker un Microsoft dokumentāciju. Izvērtējums sagatavots ar Codex palīdzību.
+
+Linux VM un Docker šajā eksperimentā nav uzstādīti vai palaisti. Nav iegūti veiktspējas mērījumi un nav izpildīts atbildes palaišanas paraugs. Salīdzinājums ir dokumentācijā balstīts izvēles pamatojums; visu trīs variantu praktiska ieviešana šim uzdevumam nav vajadzīga.
 
 ## Pieņemšanas kritēriji
 
-- [ ] Vienādi kritēriji visiem trim variantiem.
-- [ ] Nav nepamatotu pieņēmumu par dalībnieku datoriem.
-- [ ] Izvēlētais risinājums ir pamatots un svarīgie apgalvojumi pārbaudīti.
-
-## Pierādījumi
-
-Vēl nav savākti. Saglabāt izmantoto ievadu, komandu izvadi un vajadzīgos ekrānuzņēmumus. Skaidri marķēt sintētiskus testa datus. Neiekļaut paroles, tokenus vai privātus žurnālus.
+- [x] Visi trīs varianti salīdzināti pēc vienādiem kritērijiem.
+- [x] Dalībnieku datoros instalētie rīki nav pieņemti kā pārbaudīts fakts; to statuss nav zināms.
+- [x] Izvēlētais risinājums pamatots; svarīgie apgalvojumi pārbaudīti un kļūdainie vispārinājumi dokumentēti.
 
 ## Rezultāts
 
 | Lauks | Faktiskais rezultāts |
 | --- | --- |
-| Stenda komits un vides versijas | Nav aizpildīts |
-| AI rīks, modelis, izpildes datums | Nav aizpildīts |
-| Darbojās ar pirmo atbildi? | Nav pārbaudīts |
-| Atrastās kļūdas un veiktie labojumi | Nav pārbaudīts |
-| Pārbaudes un pierādījumu faili | Nav aizpildīts |
-| Atbilstība pieņemšanas kritērijiem | Nav pārbaudīta |
+| Stenda bāzes komits salīdzināšanai | `c2a523967621d205d1bea0c6cb08c8b8b334a0fe` |
+| AI rīks un modelis | Claude; saskarnē Sonnet 5.5, Medium |
+| Sarunas datums | 30.11.2026 pēc izpildītāja ieraksta; ekrānuzņēmums datumu neapstiprina |
+| Izvērtējuma datums | 01.12.2026 |
+| Pirmās atbildes piemērotība | Satur prasīto salīdzinājumu un izvēli; tehniskie vispārinājumi jāprecizē |
+| Būtiskie precizējumi | Docker instalācijas tiesības, Python versiju iespējas, taga/digest atšķirība, izolācijas robežas un neizmērītie kvalitatīvie vērtējumi |
+| Pārbaudes materiāli | `evidence/2.PNG`, `evidence/verification.md` un tajā norādītā oficiālā dokumentācija |
+| Lēmums | Python izvēle pieņemta ar precizējumiem; saglabāt Python/PowerShell risinājumu lokālajam stendam |
+| Praktiskā ieviešana | Šajā izvēles eksperimentā nav veikta; turpinājums tehniskajos eksperimentos |
 
 ## Secinājumi
 
-Aizpildīt pēc eksperimenta: kur AI palīdzēja, kur kļūdījās un kāda cilvēka pārbaude bija nepieciešama.
+Claude salīdzināja visus trīs variantus un izvēlējās mūsu lokālajai statiskajai vietnei piemērotu vienkāršu risinājumu. Tabula palīdzēja skaidri apspriest atkarības, atkārtojamību un izolācijas kompromisus. Izvēle neprasa mainīt jau sagatavoto stendu.
+
+Dokumentācijas pārbaude atklāja, ka atsevišķi apgalvojumi bija pārāk kategoriski: Docker administratora tiesības ir atkarīgas no instalācijas režīma, Python iespējas no versijas, bet attēla tags nav līdzvērtīgs nemainīgam digest. Šie precizējumi nemaina mūsu izvēli, bet ir svarīgi korektam pamatojumam.
+
+AI atbilde bija noderīga lēmuma strukturēšanai, taču tā neaizstāja tehnisko apgalvojumu pārbaudi. Sākotnējā atbilde saglabāta atsevišķi no izvērtējuma. Šis eksperiments nepierāda, ka Python vienmēr ir labāks par VM vai Docker; tas pamato izvēli mūsu nosauktajiem ierobežojumiem.

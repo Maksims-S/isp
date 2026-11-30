@@ -1,0 +1,8 @@
+{
+    "target_pid":  18840,
+    "event":  "CTRL_C_EVENT",
+    "generated":  true,
+    "method":  "AttachConsole to owned dedicated test console; GenerateConsoleCtrlEvent",
+    "observed_normal_shutdown":  false,
+    "conclusion":  "Event generation succeeded, but Ctrl+C behavior remains unverified. Owned test server stopped externally for cleanup."
+}

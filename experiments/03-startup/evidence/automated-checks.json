@@ -1,0 +1,225 @@
+{
+  "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+  "powershell": "Windows PowerShell 5.1",
+  "checks": [
+    {
+      "name": "Original script rejects working Python",
+      "expected_exit": 10,
+      "actual_exit": 10,
+      "passed": true,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\experiments\\03-startup\\solution.original.ps1",
+        "-PythonPath",
+        "C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+      ],
+      "cwd": "G:\\unik\\isp\\isp-proj",
+      "stdout": "",
+      "stderr": "ERROR: Found Python candidates cannot be run (for example a Microsoft Store stub). Use -PythonPath.\r\n"
+    },
+    {
+      "name": "Missing Python",
+      "expected_exit": 10,
+      "actual_exit": 10,
+      "passed": true,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\experiments\\03-startup\\solution.ps1",
+        "-PythonPath",
+        "G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\not-present.exe"
+      ],
+      "cwd": "G:\\unik\\isp\\isp-proj",
+      "stdout": "",
+      "stderr": "ERROR: Python executable not found: G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\not-present.exe\r\n"
+    },
+    {
+      "name": "Missing config",
+      "expected_exit": 11,
+      "actual_exit": 11,
+      "passed": true,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\experiments\\03-startup\\solution.ps1",
+        "-PythonPath",
+        "C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-ConfigPath",
+        "G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\missing.json"
+      ],
+      "cwd": "G:\\unik\\isp\\isp-proj",
+      "stdout": "",
+      "stderr": "ERROR: Config file not found: G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\missing.json\r\n"
+    },
+    {
+      "name": "Invalid JSON",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\experiments\\03-startup\\solution.ps1",
+        "-PythonPath",
+        "C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-ConfigPath",
+        "G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\Invalid-JSON.json"
+      ],
+      "cwd": "G:\\unik\\isp\\isp-proj",
+      "stdout": "Repository root : G:\\unik\\isp\\isp-proj\nPython          : C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe  [3.12.0]\nServer script   : G:\\unik\\isp\\isp-proj\\lab\\server.py\nConfig          : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\Invalid-JSON.json\nStarting server (Ctrl+C to stop)...\n",
+      "stderr": "Startup failed: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\r\n"
+    },
+    {
+      "name": "Invalid host",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\experiments\\03-startup\\solution.ps1",
+        "-PythonPath",
+        "C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-ConfigPath",
+        "G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\Invalid-host.json"
+      ],
+      "cwd": "G:\\unik\\isp\\isp-proj",
+      "stdout": "Repository root : G:\\unik\\isp\\isp-proj\nPython          : C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe  [3.12.0]\nServer script   : G:\\unik\\isp\\isp-proj\\lab\\server.py\nConfig          : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\Invalid-host.json\nStarting server (Ctrl+C to stop)...\n",
+      "stderr": "Startup failed: host must be 127.0.0.1 for this local lab\r\n"
+    },
+    {
+      "name": "Invalid port",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\experiments\\03-startup\\solution.ps1",
+        "-PythonPath",
+        "C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-ConfigPath",
+        "G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\Invalid-port.json"
+      ],
+      "cwd": "G:\\unik\\isp\\isp-proj",
+      "stdout": "Repository root : G:\\unik\\isp\\isp-proj\nPython          : C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe  [3.12.0]\nServer script   : G:\\unik\\isp\\isp-proj\\lab\\server.py\nConfig          : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\Invalid-port.json\nStarting server (Ctrl+C to stop)...\n",
+      "stderr": "Startup failed: port must be an integer between 1024 and 65535\r\n"
+    },
+    {
+      "name": "Missing site index",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\experiments\\03-startup\\solution.ps1",
+        "-PythonPath",
+        "C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-ConfigPath",
+        "G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\Missing-site-index.json"
+      ],
+      "cwd": "G:\\unik\\isp\\isp-proj",
+      "stdout": "Repository root : G:\\unik\\isp\\isp-proj\nPython          : C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe  [3.12.0]\nServer script   : G:\\unik\\isp\\isp-proj\\lab\\server.py\nConfig          : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\Missing-site-index.json\nStarting server (Ctrl+C to stop)...\n",
+      "stderr": "Startup failed: index.html not found in G:\\unik\\isp\\isp-proj\\lab\\site\\missing\r\n"
+    },
+    {
+      "name": "Spaced checkout, different CWD, real server validation",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\checkout with spaces\\experiments\\03-startup\\solution.ps1",
+        "-PythonPath",
+        "C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+      ],
+      "cwd": "G:\\unik\\isp",
+      "stdout": "Repository root : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\checkout with spaces\nPython          : C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe  [3.12.0]\nServer script   : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\checkout with spaces\\lab\\server.py\nConfig          : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\checkout with spaces\\lab\\config\\server.json\nStarting server (Ctrl+C to stop)...\n",
+      "stderr": "Startup failed: host must be 127.0.0.1 for this local lab\r\n"
+    },
+    {
+      "name": "Missing server in isolated copy",
+      "expected_exit": 11,
+      "actual_exit": 11,
+      "passed": true,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\checkout with spaces\\experiments\\03-startup\\solution.ps1",
+        "-PythonPath",
+        "C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+      ],
+      "cwd": "G:\\unik\\isp\\isp-proj",
+      "stdout": "",
+      "stderr": "ERROR: Required file not found: G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\checkout with spaces\\lab\\server.py\r\n"
+    },
+    {
+      "name": "Synthetic old-version wrapper",
+      "expected_exit": 10,
+      "actual_exit": 10,
+      "passed": true,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\experiments\\03-startup\\solution.ps1",
+        "-PythonPath",
+        "G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\old-python.cmd"
+      ],
+      "cwd": "G:\\unik\\isp\\isp-proj",
+      "stdout": "",
+      "stderr": "ERROR: Python 3.10+ is required, found only: G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\old-python.cmd (3.9.0)\r\n"
+    },
+    {
+      "name": "Synthetic exit 23 forwarded from spaced checkout",
+      "expected_exit": 23,
+      "actual_exit": 23,
+      "passed": true,
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\checkout with spaces\\experiments\\03-startup\\solution.ps1",
+        "-PythonPath",
+        "C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+      ],
+      "cwd": "G:\\unik\\isp",
+      "stdout": "Repository root : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\checkout with spaces\nPython          : C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe  [3.12.0]\nServer script   : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\checkout with spaces\\lab\\server.py\nConfig          : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\checkout with spaces\\lab\\config\\server.json\nStarting server (Ctrl+C to stop)...\nSYNTHETIC server received: ['--config', 'G:\\\\unik\\\\isp\\\\isp-proj\\\\lab\\\\runtime\\\\03-startup\\\\checkout with spaces\\\\lab\\\\config\\\\server.json']\r\n",
+      "stderr": ""
+    }
+  ]
+}

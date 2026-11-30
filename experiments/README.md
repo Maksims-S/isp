@@ -1,12 +1,12 @@
 # Eksperimentu plāns
 
-Visi eksperimenti pašlaik ir **nav veikti**. Uzvednes ir sagataves; pirms nosūtīšanas pievieno prasītos faktiskos ievaddatus. `response.md` un `evidence/` aizpilda tikai pēc reālas izpildes.
+Eksperimenti 01–03 ir veikti. 01 arhitektūras priekšlikums un 02 izvietošanas izvēle pieņemti ar dokumentētajiem precizējumiem; 03 labotais palaišanas skripts pieņemts pēc pārbaudēm, ieskaitot lietotāja Ctrl+C pārbaudi. Sākotnējais 03 AI skripts nedarbojās; tas saglabāts atsevišķi. Eksperimenti 04–10 vēl nav veikti; to uzvednes ir sagataves. `response.md` un `evidence/` aizpilda tikai pēc reālas izpildes.
 
-| Nr. | Eksperiments | Statuss |
+| Nr. | Eksperiments | Statuss un pieņemtais lēmums |
 | --- | --- | --- |
-| 1 | [Infrastruktūras plānošana](01-planning/README.md) | Nav veikts |
-| 2 | [Izvietošanas risinājuma izvēle](02-deployment-choice/README.md) | Nav veikts |
-| 3 | [Palaišanas sagatavošana](03-startup/README.md) | Nav veikts |
+| 1 | [Infrastruktūras plānošana](01-planning/README.md) | Veikts; arhitektūras priekšlikums pieņemts ar precizējumiem |
+| 2 | [Izvietošanas risinājuma izvēle](02-deployment-choice/README.md) | Veikts; Python izvēle pieņemta ar precizējumiem |
+| 3 | [Palaišanas sagatavošana](03-startup/README.md) | Veikts; risinājums pieņemts pēc labojuma |
 | 4 | [Konfigurācijas maiņa](04-configuration/README.md) | Nav veikts |
 | 5 | [Aizņemta porta diagnostika](05-port-conflict/README.md) | Nav veikts |
 | 6 | [Pieejamības uzraudzība](06-monitoring/README.md) | Nav veikts |

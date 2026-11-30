@@ -1,0 +1,262 @@
+{
+  "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+  "fixture_root": "G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8",
+  "checks": [
+    {
+      "name": "Original script reproduces failure with working Python",
+      "expected": 10,
+      "actual": 10,
+      "passed": true,
+      "stdout": "",
+      "stderr": "ERROR: Found Python candidates cannot be run (for example a Microsoft Store stub). Use -PythonPath.\r\n",
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\experiments\\03-startup\\solution.original.ps1",
+        "-PythonPath",
+        "C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+      ],
+      "cwd": "G:\\unik\\isp\\isp-proj"
+    },
+    {
+      "name": "Missing Python",
+      "expected": 10,
+      "actual": 10,
+      "passed": true,
+      "stdout": "",
+      "stderr": "ERROR: Python executable not found: G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\not-present.exe\r\n",
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\experiments\\03-startup\\solution.ps1",
+        "-PythonPath",
+        "G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\not-present.exe"
+      ],
+      "cwd": "G:\\unik\\isp\\isp-proj"
+    },
+    {
+      "name": "Missing config",
+      "expected": 11,
+      "actual": 11,
+      "passed": true,
+      "stdout": "",
+      "stderr": "ERROR: Config file not found: G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\not-present.json\r\n",
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\experiments\\03-startup\\solution.ps1",
+        "-PythonPath",
+        "C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-ConfigPath",
+        "G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\not-present.json"
+      ],
+      "cwd": "G:\\unik\\isp\\isp-proj"
+    },
+    {
+      "name": "Invalid JSON",
+      "expected": 1,
+      "actual": 1,
+      "passed": true,
+      "stdout": "Repository root : G:\\unik\\isp\\isp-proj\nPython          : C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe  [3.12.0]\nServer script   : G:\\unik\\isp\\isp-proj\\lab\\server.py\nConfig          : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\Invalid JSON.json\nStarting server (Ctrl+C to stop)...\n",
+      "stderr": "Startup failed: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\r\n",
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\experiments\\03-startup\\solution.ps1",
+        "-PythonPath",
+        "C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-ConfigPath",
+        "G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\Invalid JSON.json"
+      ],
+      "cwd": "G:\\unik\\isp\\isp-proj"
+    },
+    {
+      "name": "Invalid host",
+      "expected": 1,
+      "actual": 1,
+      "passed": true,
+      "stdout": "Repository root : G:\\unik\\isp\\isp-proj\nPython          : C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe  [3.12.0]\nServer script   : G:\\unik\\isp\\isp-proj\\lab\\server.py\nConfig          : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\Invalid host.json\nStarting server (Ctrl+C to stop)...\n",
+      "stderr": "Startup failed: host must be 127.0.0.1 for this local lab\r\n",
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\experiments\\03-startup\\solution.ps1",
+        "-PythonPath",
+        "C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-ConfigPath",
+        "G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\Invalid host.json"
+      ],
+      "cwd": "G:\\unik\\isp\\isp-proj"
+    },
+    {
+      "name": "Invalid port",
+      "expected": 1,
+      "actual": 1,
+      "passed": true,
+      "stdout": "Repository root : G:\\unik\\isp\\isp-proj\nPython          : C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe  [3.12.0]\nServer script   : G:\\unik\\isp\\isp-proj\\lab\\server.py\nConfig          : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\Invalid port.json\nStarting server (Ctrl+C to stop)...\n",
+      "stderr": "Startup failed: port must be an integer between 1024 and 65535\r\n",
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\experiments\\03-startup\\solution.ps1",
+        "-PythonPath",
+        "C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-ConfigPath",
+        "G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\Invalid port.json"
+      ],
+      "cwd": "G:\\unik\\isp\\isp-proj"
+    },
+    {
+      "name": "Missing site index",
+      "expected": 1,
+      "actual": 1,
+      "passed": true,
+      "stdout": "Repository root : G:\\unik\\isp\\isp-proj\nPython          : C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe  [3.12.0]\nServer script   : G:\\unik\\isp\\isp-proj\\lab\\server.py\nConfig          : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\Missing site index.json\nStarting server (Ctrl+C to stop)...\n",
+      "stderr": "Startup failed: index.html not found in G:\\unik\\isp\\isp-proj\\lab\\site\\missing\r\n",
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\experiments\\03-startup\\solution.ps1",
+        "-PythonPath",
+        "C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-ConfigPath",
+        "G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\Missing site index.json"
+      ],
+      "cwd": "G:\\unik\\isp\\isp-proj"
+    },
+    {
+      "name": "Real server validation in spaced checkout from different CWD",
+      "expected": 1,
+      "actual": 1,
+      "passed": true,
+      "stdout": "Repository root : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\checkout with spaces\nPython          : C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe  [3.12.0]\nServer script   : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\checkout with spaces\\lab\\server.py\nConfig          : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\checkout with spaces\\lab\\config\\server.json\nStarting server (Ctrl+C to stop)...\n",
+      "stderr": "Startup failed: host must be 127.0.0.1 for this local lab\r\n",
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\checkout with spaces\\experiments\\03-startup\\solution.ps1",
+        "-PythonPath",
+        "C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+      ],
+      "cwd": "G:\\unik\\isp"
+    },
+    {
+      "name": "Missing server in isolated copy",
+      "expected": 11,
+      "actual": 11,
+      "passed": true,
+      "stdout": "",
+      "stderr": "ERROR: Required file not found: G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\checkout with spaces\\lab\\server.py\r\n",
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\checkout with spaces\\experiments\\03-startup\\solution.ps1",
+        "-PythonPath",
+        "C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+      ],
+      "cwd": "G:\\unik\\isp\\isp-proj"
+    },
+    {
+      "name": "Synthetic Python 3.9 version response",
+      "expected": 10,
+      "actual": 10,
+      "passed": true,
+      "stdout": "",
+      "stderr": "ERROR: Python 3.10+ is required, found only: G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\old-python.cmd (3.9.0)\r\n",
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\experiments\\03-startup\\solution.ps1",
+        "-PythonPath",
+        "G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\old-python.cmd"
+      ],
+      "cwd": "G:\\unik\\isp\\isp-proj"
+    },
+    {
+      "name": "Synthetic exit 23 forwarded from spaced checkout",
+      "expected": 23,
+      "actual": 23,
+      "passed": true,
+      "stdout": "Repository root : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\checkout with spaces\nPython          : C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe  [3.12.0]\nServer script   : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\checkout with spaces\\lab\\server.py\nConfig          : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\checkout with spaces\\lab\\config\\server.json\nStarting server (Ctrl+C to stop)...\nSYNTHETIC server received: ['--config', 'G:\\\\unik\\\\isp\\\\isp-proj\\\\lab\\\\runtime\\\\03-startup\\\\recheck m8r_f4d8\\\\checkout with spaces\\\\lab\\\\config\\\\server.json']\r\n",
+      "stderr": "",
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\checkout with spaces\\experiments\\03-startup\\solution.ps1",
+        "-PythonPath",
+        "C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+      ],
+      "cwd": "G:\\unik\\isp"
+    },
+    {
+      "name": "Real site HTTP 200 in spaced checkout from different CWD",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "stdout": "Repository root : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\checkout with spaces\nPython          : C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe  [3.12.0]\nServer script   : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\checkout with spaces\\lab\\server.py\nConfig          : G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\checkout with spaces\\lab\\config\\server.json\nStarting server (Ctrl+C to stop)...\nLAN Party: http://127.0.0.1:61631\r\nSite: G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\checkout with spaces\\lab\\site\r\nStop: Ctrl+C\r\nGET / 200\r\n",
+      "stderr": "",
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\recheck m8r_f4d8\\checkout with spaces\\experiments\\03-startup\\solution.ps1",
+        "-PythonPath",
+        "C:\\Users\\crabitto\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+      ],
+      "cwd": "G:\\unik\\isp",
+      "fixture": "Actual server_impl.py with timer-controlled serve_forever wrapper; not Ctrl+C"
+    },
+    {
+      "name": "Timer-bounded server normal exit forwarded",
+      "expected": 0,
+      "actual": 0,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "Fixture HTTP port unavailable after shutdown",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "manual_ctrl_c": "Not repeated by this runner; see evidence/manual-console.txt"
+}

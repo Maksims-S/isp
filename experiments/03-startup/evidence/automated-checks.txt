@@ -1,0 +1,95 @@
+=== Original script rejects working Python ===
+Expected exit: 10; actual: 10; passed: True
+
+ERROR: Found Python candidates cannot be run (for example a Microsoft Store stub). Use -PythonPath.
+
+
+=== Missing Python ===
+Expected exit: 10; actual: 10; passed: True
+
+ERROR: Python executable not found: G:\unik\isp\isp-proj\lab\runtime\03-startup\not-present.exe
+
+
+=== Missing config ===
+Expected exit: 11; actual: 11; passed: True
+
+ERROR: Config file not found: G:\unik\isp\isp-proj\lab\runtime\03-startup\missing.json
+
+
+=== Invalid JSON ===
+Expected exit: 1; actual: 1; passed: True
+Repository root : G:\unik\isp\isp-proj
+Python          : C:\Users\crabitto\AppData\Local\Programs\Python\Python312\python.exe  [3.12.0]
+Server script   : G:\unik\isp\isp-proj\lab\server.py
+Config          : G:\unik\isp\isp-proj\lab\runtime\03-startup\Invalid-JSON.json
+Starting server (Ctrl+C to stop)...
+
+Startup failed: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+
+
+=== Invalid host ===
+Expected exit: 1; actual: 1; passed: True
+Repository root : G:\unik\isp\isp-proj
+Python          : C:\Users\crabitto\AppData\Local\Programs\Python\Python312\python.exe  [3.12.0]
+Server script   : G:\unik\isp\isp-proj\lab\server.py
+Config          : G:\unik\isp\isp-proj\lab\runtime\03-startup\Invalid-host.json
+Starting server (Ctrl+C to stop)...
+
+Startup failed: host must be 127.0.0.1 for this local lab
+
+
+=== Invalid port ===
+Expected exit: 1; actual: 1; passed: True
+Repository root : G:\unik\isp\isp-proj
+Python          : C:\Users\crabitto\AppData\Local\Programs\Python\Python312\python.exe  [3.12.0]
+Server script   : G:\unik\isp\isp-proj\lab\server.py
+Config          : G:\unik\isp\isp-proj\lab\runtime\03-startup\Invalid-port.json
+Starting server (Ctrl+C to stop)...
+
+Startup failed: port must be an integer between 1024 and 65535
+
+
+=== Missing site index ===
+Expected exit: 1; actual: 1; passed: True
+Repository root : G:\unik\isp\isp-proj
+Python          : C:\Users\crabitto\AppData\Local\Programs\Python\Python312\python.exe  [3.12.0]
+Server script   : G:\unik\isp\isp-proj\lab\server.py
+Config          : G:\unik\isp\isp-proj\lab\runtime\03-startup\Missing-site-index.json
+Starting server (Ctrl+C to stop)...
+
+Startup failed: index.html not found in G:\unik\isp\isp-proj\lab\site\missing
+
+
+=== Spaced checkout, different CWD, real server validation ===
+Expected exit: 1; actual: 1; passed: True
+Repository root : G:\unik\isp\isp-proj\lab\runtime\03-startup\checkout with spaces
+Python          : C:\Users\crabitto\AppData\Local\Programs\Python\Python312\python.exe  [3.12.0]
+Server script   : G:\unik\isp\isp-proj\lab\runtime\03-startup\checkout with spaces\lab\server.py
+Config          : G:\unik\isp\isp-proj\lab\runtime\03-startup\checkout with spaces\lab\config\server.json
+Starting server (Ctrl+C to stop)...
+
+Startup failed: host must be 127.0.0.1 for this local lab
+
+
+=== Missing server in isolated copy ===
+Expected exit: 11; actual: 11; passed: True
+
+ERROR: Required file not found: G:\unik\isp\isp-proj\lab\runtime\03-startup\checkout with spaces\lab\server.py
+
+
+=== Synthetic old-version wrapper ===
+Expected exit: 10; actual: 10; passed: True
+
+ERROR: Python 3.10+ is required, found only: G:\unik\isp\isp-proj\lab\runtime\03-startup\old-python.cmd (3.9.0)
+
+
+=== Synthetic exit 23 forwarded from spaced checkout ===
+Expected exit: 23; actual: 23; passed: True
+Repository root : G:\unik\isp\isp-proj\lab\runtime\03-startup\checkout with spaces
+Python          : C:\Users\crabitto\AppData\Local\Programs\Python\Python312\python.exe  [3.12.0]
+Server script   : G:\unik\isp\isp-proj\lab\runtime\03-startup\checkout with spaces\lab\server.py
+Config          : G:\unik\isp\isp-proj\lab\runtime\03-startup\checkout with spaces\lab\config\server.json
+Starting server (Ctrl+C to stop)...
+SYNTHETIC server received: ['--config', 'G:\\unik\\isp\\isp-proj\\lab\\runtime\\03-startup\\checkout with spaces\\lab\\config\\server.json']
+
+

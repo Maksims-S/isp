@@ -1,0 +1,25 @@
+Source: terminal output supplied by the user in chat on 01.12.2026.
+Relevant excerpt for experiment 03 only; repetitive asset requests omitted.
+The earlier start.cmd run on port 8080 is not used as evidence for solution.ps1.
+
+PS G:\unik\isp\isp-proj> powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\experiments\03-startup\solution.ps1 -PythonPath "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -ConfigPath .\lab\runtime\03-startup\live.json
+Repository root : G:\unik\isp\isp-proj
+Python          : C:\Users\crabitto\AppData\Local\Programs\Python\Python312\python.exe  [3.12.0]
+Server script   : G:\unik\isp\isp-proj\lab\server.py
+Config          : G:\unik\isp\isp-proj\lab\runtime\03-startup\live.json
+Starting server (Ctrl+C to stop)...
+LAN Party: http://127.0.0.1:18303
+Site: G:\unik\isp\isp-proj\lab\site
+Stop: Ctrl+C
+GET / 200
+[repeated successful asset requests omitted]
+Server stopped.
+PS G:\unik\isp\isp-proj> $LASTEXITCODE
+0
+
+User also reported that the site opened successfully at http://127.0.0.1:18303/.
+
+Separate follow-up check performed by Codex:
+Invoke-WebRequest -Uri http://127.0.0.1:18303/ -UseBasicParsing -TimeoutSec 3
+Result: Unable to connect to the remote server.
+No HTTP response after the user's shutdown.

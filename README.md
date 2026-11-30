@@ -1,4 +1,4 @@
-﻿# ISP — mākslīgā intelekta pielietojums IT sistēmu pārvaldībā
+# ISP — mākslīgā intelekta pielietojums IT sistēmu pārvaldībā
 
 Grupu darbs kursā ISP. Tēma Nr. 2: **Mākslīgā intelekta, piemēram, ChatGPT pielietojums IT sistēmu pārvaldībā**.
 
@@ -38,7 +38,7 @@ Ieteicamais katra piemēra dokumentēšanas veids (mūsu darba formāts, nevis a
 4. Rezultāta pārbaude un nepieciešamie labojumi.
 5. Gala rezultāts ar pierādījumiem: komandu izvade, ekrānuzņēmums vai cits pārbaudāms rezultāts.
 
-Sagatavots [10 eksperimentu plāns](experiments/README.md). Katrā mapē ir `README.md`, `prompt.md`, `response.md` un `evidence/`. Eksperimenti vēl nav veikti; AI atbildes un pierādījumus aizpildām pēc reālām pārbaudēm.
+Sagatavots [10 eksperimentu plāns](experiments/README.md). Katrā mapē ir `README.md`, `prompt.md`, `response.md` un `evidence/`. Eksperimenti 01–03 ir veikti: 01 arhitektūras priekšlikums un 02 Python izvēle pieņemti ar precizējumiem; 03 palaišanas risinājums pieņemts pēc skripta labojuma un pārbaudēm; pārējo eksperimentu AI atbildes un pierādījumus aizpildām pēc reālām pārbaudēm.
 
 ## Sagatavojamie un iesniedzamie materiāli
 

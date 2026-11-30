@@ -1,0 +1,3 @@
+﻿HTTP status: 200
+LAN Party marker: True
+health.service: isp-lab

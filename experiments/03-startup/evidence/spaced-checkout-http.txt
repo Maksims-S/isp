@@ -1,0 +1,5 @@
+﻿Real unchanged server and full site copied into checkout with spaces.
+Launch CWD: original repository, different from isolated copy root.
+HTTP status: 200
+LAN Party marker: True
+health.service: isp-lab
