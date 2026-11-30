@@ -38,7 +38,7 @@ Ieteicamais katra piemēra dokumentēšanas veids (mūsu darba formāts, nevis a
 4. Rezultāta pārbaude un nepieciešamie labojumi.
 5. Gala rezultāts ar pierādījumiem: komandu izvade, ekrānuzņēmums vai cits pārbaudāms rezultāts.
 
-Konkrētie 10 scenāriji vēl nav apstiprināti.
+Sagatavots [10 eksperimentu plāns](experiments/README.md). Katrā mapē ir `README.md`, `prompt.md`, `response.md` un `evidence/`. Eksperimenti vēl nav veikti; AI atbildes un pierādījumus aizpildām pēc reālām pārbaudēm.
 
 ## Sagatavojamie un iesniedzamie materiāli
 
@@ -50,3 +50,53 @@ Konkrētie 10 scenāriji vēl nav apstiprināti.
 Prezentēt var viens vai vairāki grupas dalībnieki. Saskaņā ar detalizētajiem nosacījumiem grupā var būt 2–3 studenti.
 
 2. tēmas prasībās nav noteikta obligāta savas lietotnes izstrāde, GitHub izmantošana, konkrēta operētājsistēma, obligāta virtuālā mašīna vai pirmkoda iesniegšana. Šis repozitorijs tiek izmantots kopdarbam.
+
+## Kopīgais stends — LAN Party
+
+Spēļu kluba vietne ar katalogu, meklēšanu, žanru filtriem, spēļu aprakstiem un personīgu izlasi šajā pārlūkā. Vietne ir administratora eksperimentu objekts; AI rīku izmantojam atsevišķā sarunā.
+
+**Tehnoloģijas:** Python 3.10+ standarta bibliotēka, Windows PowerShell 5.1+, HTML, CSS un pārlūka JavaScript. Attēli un Poppins fonts ir iekļauti repozitorijā.
+
+### Palaišana Windows vidē
+
+1. Uzstādīt Python 3.10 vai jaunāku versiju, ja tā vēl nav datorā.
+2. Atvērt PowerShell repozitorija mapē un palaist:
+
+   ```powershell
+   .\start.cmd
+   ```
+
+3. Pārlūkā atvērt **http://127.0.0.1:8080**.
+4. Otrā terminālī pārbaudīt stendu:
+
+   ```powershell
+   .\check.cmd
+   ```
+
+Serveri aptur ar **Ctrl+C** tā terminālī. Ja Python nav automātiski atrasts:
+
+```powershell
+.\start.cmd -PythonPath "C:\ceļš\uz\python.exe"
+```
+
+`start.cmd` un `check.cmd` palaiž tikai attiecīgo projekta PowerShell skriptu ar izpildes politiku šī procesa ietvaros; sistēmas politiku tie nemaina. Atkarības nav jāinstalē ar pip.
+
+### Konfigurācija un darba faili
+
+`lab/config/server.json` nosaka adresi, portu un vietnes sakni. Alternatīvu konfigurāciju var norādīt ar `-ConfigPath` gan palaišanai, gan pārbaudei. Relatīvais `site_root` tiek rēķināts no `lab/`.
+
+HTTP pieprasījumu žurnāls rodas `lab/runtime/logs/access.jsonl`. Pagaidu vietnes, konfigurācijas, arhīvus un atjaunotos failus glabā `lab/runtime/`; šī mape ir izslēgta no Git. Eksperimenta pierādījumus saglabā attiecīgajā `evidence/` mapē.
+
+```text
+lab/              Kopīgā vietne, konfigurācija, serveris un skripti
+experiments/      10 atsevišķu eksperimentu sagataves un pierādījumi
+docs/             Arhitektūras un dizaina apraksts
+start.cmd         Servera palaišana
+check.cmd         Vienreizēja pieejamības pārbaude
+```
+
+Detalizēti: [arhitektūra](docs/architecture.md), [dizains](docs/design.md), [eksperimenti](experiments/README.md).
+
+Izstrādes pārbaudes un to robežas: [stenda pārbaude](docs/verification.md).
+
+Atskaiti un prezentāciju sagatavosim pēc eksperimentiem. Darbu sadalījums starp 2–3 dalībniekiem tiks noteikts vēlāk.

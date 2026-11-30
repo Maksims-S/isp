@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LAN Party spēļu klubs. Atrodi spēli savam vakaram un izveido personīgu izlasi.">
+  <meta name="theme-color" content="#0071f8">
+  <title>Spēles tavam vakaram | LAN Party</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Poppins-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#saturs">Pāriet uz saturu</a>
+  <header class="site-header">
+    <nav class="container navigation" aria-label="Galvenā">
+      <a class="brand" href="./" aria-label="LAN Party sākumlapa">
+        <svg viewBox="0 0 48 36" width="48" height="36" aria-hidden="true"><path d="M13 5h22c5 0 8 5 9 10l2 11c1 6-5 9-9 5l-6-6H17l-6 6c-4 4-10 1-9-5l2-11C5 10 8 5 13 5Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 12v12m-6-6h12" stroke="currentColor" stroke-width="3"/><circle cx="34" cy="14" r="2" fill="currentColor"/><circle cx="39" cy="20" r="2" fill="currentColor"/></svg>
+        <span>LAN<span class="brand-light">PARTY</span></span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-home" href="./" aria-current="page">Sākums</a>
+        <a href="#speles">Spēļu katalogs</a>
+        <a href="#par-klubu">Par klubu</a>
+      </div>
+      <a class="button nav-saved" href="#izlase">Mana izlase <span id="saved-count">0</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="saturs">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="hero-intro">Labs vakars sākas ar labu spēli.</p>
+          <h1 id="saturs" tabindex="-1">Tavs vakars.<br>Tavi spēles noteikumi.</h1>
+          <p class="hero-description">Vēl vienu maču ar draugiem vai veselu pasauli sev? Atrodi nākamo spēli mūsu kluba izlasē un saglabā to vēlākam.</p>
+          <search>
+            <form class="search-form" action="./#speles" method="get" id="search-form">
+              <label for="game-search">Kādu spēli šovakar?</label>
+              <div class="search-field">
+                <input type="search" id="game-search" name="q" placeholder="Spēles nosaukums vai žanrs" enterkeyhint="search" autocapitalize="none" autocorrect="off" spellcheck="false">
+                <button class="button" type="submit">Meklēt</button>
+              </div>
+            </form>
+          </search>
+          <p class="hero-note">Bez reģistrācijas. Vienkārši atrodi savu spēli.</p>
+        </div>
+        <article class="hero-pick">
+          <img src="assets/images/banner-image.jpg" alt="Ecio Auditore baltā apmetnī no Assassin’s Creed II" width="410" height="500" fetchpriority="high">
+          <span class="hero-tag">Kluba izvēle</span>
+          <div class="hero-pick-caption"><span>Piedzīvojumi</span><h2 lang="en">Assassin’s Creed II</h2><button class="text-action" type="button" data-detail="ac2">Iepazīt spēli <span aria-hidden="true">＋</span></button></div>
+          <span class="hero-sticker">Spēlē<br>savā ritmā</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="container discovery" aria-label="Izvēlies spēles noskaņu">
+      <button class="discovery-card" type="button" data-shortcut="action"><span class="category-icon" aria-hidden="true">✦</span><span>Adrenalīnam</span><small>Spraiga darbība</small></button>
+      <button class="discovery-card" type="button" data-shortcut="strategy"><span class="category-icon" aria-hidden="true">♜</span><span>Labam plānam</span><small>Stratēģija un komandas</small></button>
+      <button class="discovery-card" type="button" data-shortcut="adventure"><span class="category-icon" aria-hidden="true">⌁</span><span>Jaunai pasaulei</span><small>Atklāj un piedzīvo</small></button>
+      <button class="discovery-card" type="button" data-shortcut="relax"><span class="category-icon" aria-hidden="true">☀</span><span>Mierīgam vakaram</span><small>Spēlē bez steigas</small></button>
+    </section>
+
+    <section class="container catalog section" id="speles" aria-labelledby="catalog-title">
+      <div class="section-heading"><div><p class="eyebrow">Atrodi savu nākamo favorītu</p><h2 id="catalog-title" tabindex="-1">Ko spēlēsim šovakar?</h2></div><p class="section-description">No viena ātra mača<br>līdz lielam piedzīvojumam.</p></div>
+      <div class="catalog-toolbar">
+        <div class="filters" role="group" aria-label="Filtrēt pēc žanra">
+          <button type="button" data-filter="all" aria-pressed="true">Visas spēles</button>
+          <button type="button" data-filter="action" aria-pressed="false">Darbība</button>
+          <button type="button" data-filter="strategy" aria-pressed="false">Stratēģija</button>
+          <button type="button" data-filter="adventure" aria-pressed="false">Piedzīvojumi</button>
+          <button type="button" data-filter="relax" aria-pressed="false">Atpūta</button>
+        </div>
+        <p id="result-count" role="status">9 spēles</p>
+      </div>
+      <div class="game-grid" id="game-grid"></div>
+      <div class="empty-state" id="no-results" hidden><h3>Neviena spēle nav atrasta</h3><p>Izmēģini citu nosaukumu vai apskati visas spēles.</p><button class="button" id="reset-search" type="button">Rādīt visas spēles</button></div>
+      <noscript><p class="notice">Interaktīvajam katalogam vajadzīgs JavaScript. Šeit vari iepazīt kluba izvēli un izlasīt informāciju par klubu.</p></noscript>
+    </section>
+
+    <section class="favorites section" id="izlase" aria-labelledby="favorites-title">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">Labs plāns nākamajam vakaram</p><h2 id="favorites-title">Tava spēļu izlase</h2></div><a class="button button-blue" href="#speles">Papildināt izlasi</a></div>
+        <p class="favorites-note">Saglabā interesantās spēles ar pogu “+”. Izlase paliek šajā pārlūkā.</p>
+        <p class="notice" id="storage-warning" hidden>Pārlūks neļauj saglabāt izlasi. Tā būs pieejama tikai līdz lapas aizvēršanai.</p>
+        <div class="saved-grid" id="saved-grid"></div>
+        <div class="favorites-empty" id="favorites-empty"><span class="empty-plus" aria-hidden="true">＋</span><div><h3>Šeit sāksies tavs nākamais vakars.</h3><p>Atrodi spēli katalogā un pievieno to izlasei.</p></div><a href="#speles" class="text-link">Apskatīt spēles</a></div>
+      </div>
+    </section>
+
+    <section class="container about section" id="par-klubu" aria-labelledby="about-title">
+      <div class="about-art"><img src="assets/images/cta-bg.jpg" alt="Spēles piedzīvojumu pasaule" width="550" height="510" loading="lazy"></div>
+      <div class="about-panel"><p class="eyebrow">LAN Party spēļu klubs</p><h2 id="about-title">Mazāk meklēšanas.<br>Vairāk spēlēšanas.</h2><p>Mūsu katalogs ir vieta, kur atrast ideju nākamajam spēļu vakaram. Izpēti dažādus žanrus, iepazīsti kluba favorītus un izveido savu izlasi.</p><p>Šeit spēles nepārdodam un kontu neprasām. Spēļu pieejamību un prasības pārbaudi to oficiālajās vietnēs.</p><a class="button" href="#speles">Izvēlēties spēli</a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>LAN Party — katram vakaram sava spēle.</p><p class="footer-credit">Mācību projekts. Dizaina pamats: <a href="https://templatemo.com/tm-589-lugx-gaming">TemplateMo Lugx Gaming</a>.</p></div></footer>
+
+  <dialog id="game-dialog" aria-labelledby="dialog-title">
+    <form method="dialog" class="dialog-close-form"><button class="close-button" autofocus aria-label="Aizvērt spēles aprakstu">×</button></form>
+    <img id="dialog-image" src="assets/images/banner-image.jpg" alt="" width="410" height="500">
+    <div class="dialog-copy"><p class="eyebrow" id="dialog-category"></p><h1 id="dialog-title"></h1><p id="dialog-description"></p><dl id="dialog-facts"></dl><button class="button" id="dialog-save" type="button">Pievienot izlasei</button><p class="dialog-note" role="status">Izlase tiek saglabāta tikai šajā pārlūkā.</p></div>
+  </dialog>
+  <p class="toast" id="announcement" role="status"></p>
+</body>
+</html>
