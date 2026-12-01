@@ -1,0 +1,62 @@
+05. Aizņemta porta diagnostika — faktisko komandu izvade (01.12.2026)
+AI rīks: OpenAI Codex CLI, modelis gpt-6.2-sol.
+Vietējie absolūtie ceļi saīsināti. Pamata vietnes PID izlaists.
+
+Stenda komits: a9c18e185e04e76a1c73794718d666f52581b45b
+Python 3.14.10
+Windows PowerShell: 5.1.19041.6456
+Abu servera instanču palaišanas komanda:
+> .\start.cmd -ConfigPath .\lab\runtime\05-port-conflict\occupied.json
+Izmantotā konfigurācija:
+{
+  "host": "127.0.0.1",
+  "port": 18080,
+  "site_root": "site"
+}
+Pirmās instances konsoles izvade:
+LAN Party: http://127.0.0.1:18080
+Site: lab/site
+Stop: Ctrl+C
+GET / 200
+Pirmā instance: PID 28632, GET http://127.0.0.1:18080/ -> HTTP 200.
+Otrā instance: izejas kods 1.
+Startup failed: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+
+> Get-NetTCPConnection -State Listen -LocalPort 18080
+> Get-CimInstance -ClassName Win32_Process -Filter "ProcessId = <OwningProcess>"
+> Get-NetTCPConnection -State Listen -LocalPort 18081
+LocalAddress  : 127.0.0.1
+LocalPort     : 18080
+OwningProcess : 28632
+ProcessId      : 28632
+Name           : python.exe
+ExecutablePath : <Python314>\python.exe
+CommandLine    : "<Python314>\python.exe" -u
+                 <repo>\lab\server.py --config .\lab\runtime\05-port-conflict\occupied.json
+18081 Get-NetTCPConnection: CmdletizationQuery_NotFound,Get-NetTCPConnection
+> netstat.exe -ano -p tcp (filtrs 18080)
+  TCP    127.0.0.1:18080        0.0.0.0:0              LISTENING       28632
+Faktiskā klausītāja PID 28632, procesa nosaukums python. Sakrīt ar pirmās instances PID un palaišanas laiku.
+> netstat.exe -ano -p tcp (filtrs 18081)
+Nav rindu portam 18081.
+Pārbaudes brīdī portam 18081 klausītāja nav.
+
+AI ieteiktā alternatīvā konfigurācija:
+{
+  "host": "127.0.0.1",
+  "port": 18081,
+  "site_root": "site"
+}
+> .\start.cmd -ConfigPath .\lab\runtime\05-port-conflict\alternate.json
+Otrās instances PID: 36236
+> .\check.cmd -ConfigPath .\lab\runtime\05-port-conflict\alternate.json
+PASS: http://127.0.0.1:18081 - LAN Party and health.json are available.
+check.cmd izejas kods: 0
+GET http://127.0.0.1:18080/ -> HTTP 200, LAN Party
+GET http://127.0.0.1:18081/ -> HTTP 200, LAN Party
+Klausītāji vienlaikus:
+  TCP    127.0.0.1:18080        0.0.0.0:0              LISTENING       28632
+  TCP    127.0.0.1:18081        0.0.0.0:0              LISTENING       36236
+Apturēti tikai eksperimenta procesi ar PID 28632 un 36236. Porti 18080 un 18081 ir brīvi.
+Pamata vietnes klausītājs uz 8080 saglabāja to pašu PID.
+Pamata konfigurācijas un vietnes Git diff izejas kods: 0

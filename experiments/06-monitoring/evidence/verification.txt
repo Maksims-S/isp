@@ -1,0 +1,55 @@
+06. Pieejamības uzraudzība — faktisko komandu izvade (01.12.2026)
+Stenda komits: a9c18e185e04e76a1c73794718d666f52581b45b
+AI rīks: OpenAI Codex CLI, modelis gpt-6.2-sol.
+Vides versijas (Python un Windows PowerShell):
+3.14.10
+5.1.19041.6456
+
+Darbojoša instance
+> .\check.cmd -ConfigPath lab\runtime\06-monitoring\live.json
+PASS: http://127.0.0.1:18082 - LAN Party and health.json are available.
+Izejas kods: 0
+> powershell.exe -NoProfile -ExecutionPolicy Bypass -File experiments\06-monitoring\solution.ps1 -ConfigPath lab\runtime\06-monitoring\live.json -Count 3 -IntervalSeconds 1 -TimeoutSeconds 2 -CsvPath 06-monitoring/healthy.csv
+2026-12-01T12:27:09.8602570Z 1 PASS
+2026-12-01T12:27:10.8777440Z 2 PASS
+2026-12-01T12:27:11.8911214Z 3 PASS
+Uzraudzības izejas kods: 0. Ilgums: 2.28 s.
+CSV: 06-monitoring/healthy.csv. Rindas: 3. Rezultāti: PASS, PASS, PASS.
+
+Servera apturēšana uzraudzības laikā
+> powershell.exe -NoProfile -ExecutionPolicy Bypass -File experiments\06-monitoring\solution.ps1 -ConfigPath lab\runtime\06-monitoring\live.json -Count 4 -IntervalSeconds 2 -TimeoutSeconds 2 -CsvPath 06-monitoring/interrupted.csv
+2026-12-01T12:27:12.1466623Z 1 PASS
+Pēc pirmās PASS rindas testa servera atsevišķajai konsolei nosūtīts CTRL_C_EVENT.
+Servera konsole: Server stopped.
+Servera izejas kods: 0
+2026-12-01T12:27:18.1973406Z 2 FAIL
+2026-12-01T12:27:24.2254243Z 3 FAIL
+2026-12-01T12:27:30.2518601Z 4 FAIL
+Uzraudzības izejas kods: 1. Ilgums: 18.36 s.
+CSV: 06-monitoring/interrupted.csv. Rindas: 4. Rezultāti: PASS, FAIL, FAIL, FAIL.
+
+AI sākotnēji ieteiktais sintētiskās vietnes izkārtojums
+> .\start.cmd -ConfigPath lab\runtime\06-monitoring\bad-marker-original.json
+Startup failed: site_root must be inside lab/site or lab/runtime/sites
+Izejas kods: 1
+
+Labotais sintētiskās vietnes izkārtojums
+GET http://127.0.0.1:18083/ -> HTTP 200: <!doctype html><title>LAN Party</title><h1>LAN Party</h1>
+GET http://127.0.0.1:18083/health.json -> HTTP 200: {"service":"wrong-service","type":"static-content-marker"}
+> powershell.exe -NoProfile -ExecutionPolicy Bypass -File experiments\06-monitoring\solution.ps1 -ConfigPath lab\runtime\06-monitoring\bad-marker.json -Count 2 -IntervalSeconds 1 -TimeoutSeconds 2 -CsvPath 06-monitoring/bad-marker.csv
+2026-12-01T12:27:31.9607926Z 1 FAIL
+2026-12-01T12:27:32.9765055Z 2 FAIL
+Uzraudzības izejas kods: 1. Ilgums: 1.27 s.
+CSV: 06-monitoring/bad-marker.csv. Rindas: 2. Rezultāti: FAIL, FAIL.
+
+Sintētiska HTTP instance, kas pieņem pieprasījumus un neatbild
+Testa adrese: http://127.0.0.1:60705
+> powershell.exe -NoProfile -ExecutionPolicy Bypass -File experiments\06-monitoring\solution.ps1 -ConfigPath lab\runtime\06-monitoring\timeout.json -Count 1 -IntervalSeconds 30 -TimeoutSeconds 1 -CsvPath 06-monitoring/timeout.csv
+2026-12-01T12:27:35.7566547Z 1 FAIL
+Uzraudzības izejas kods: 1. Ilgums: 2.28 s.
+CSV: 06-monitoring/timeout.csv. Rindas: 1. Rezultāti: FAIL.
+Faktiskie pieprasījumi: /, /health.json
+
+Visas pārbaudes sekmīgas.
+
+Pamata stenda Git diff izejas kods: 0

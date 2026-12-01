@@ -38,7 +38,7 @@ Ieteicamais katra piemēra dokumentēšanas veids (mūsu darba formāts, nevis a
 4. Rezultāta pārbaude un nepieciešamie labojumi.
 5. Gala rezultāts ar pierādījumiem: komandu izvade, ekrānuzņēmums vai cits pārbaudāms rezultāts.
 
-Sagatavots [10 eksperimentu plāns](experiments/README.md). Katrā mapē ir `README.md`, `prompt.md`, `response.md` un `evidence/`. Eksperimenti 01–03 ir veikti: 01 arhitektūras priekšlikums un 02 Python izvēle pieņemti ar precizējumiem; 03 palaišanas risinājums pieņemts pēc skripta labojuma un pārbaudēm; pārējo eksperimentu AI atbildes un pierādījumus aizpildām pēc reālām pārbaudēm.
+Sagatavots [10 eksperimentu plāns](experiments/README.md). Katrā mapē ir `README.md`, `prompt.md`, `response.md` un `evidence/`. Eksperimenti 01–06 ir veikti. Arhitektūras priekšlikums un Python izvēle pieņemti ar precizējumiem. Palaišanas skripts un alternatīvā konfigurācija pieņemti pēc labojumiem un pārbaudēm. Porta konflikta diagnoze apstiprināta, vienlaikus palaižot servera instances uz diviem portiem. Pieejamības uzraudzība pārbaudīta darbības, apturēšanas, nepareiza marķiera un taimauta scenārijos. Pārējo eksperimentu AI atbildes un pierādījumus aizpildām pēc reālām pārbaudēm.
 
 ## Sagatavojamie un iesniedzamie materiāli
 

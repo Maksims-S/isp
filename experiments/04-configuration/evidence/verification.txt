@@ -1,0 +1,52 @@
+04. Konfigurācijas maiņa — faktisko komandu izvade (01.12.2026)
+AI rīks: OpenAI Codex CLI, modelis gpt-6.2-sol.
+Vietējie absolūtie ceļi attēloti relatīvi.
+
+Stenda bāzes komits: a9c18e185e04e76a1c73794718d666f52581b45b
+Windows PowerShell: 5.1.19041.6456
+Komanda: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\experiments\04-configuration\solution.ps1
+Sagatavošanas izejas kods: 0
+Fails: .\lab\runtime\config-demo.json
+{"host":"127.0.0.1","port":8081,"site_root":"runtime/sites/config-demo"}
+Fails: .\lab\runtime\config-demo-invalid.json
+{"host":"127.0.0.1","port":80,"site_root":"runtime/sites/config-demo"}
+Oriģinālajā AI atbildē norādīto komandu pirmajās rindās:
+> .\lab\start.cmd -ConfigPath (Resolve-Path -LiteralPath '.\lab\runtime\config-demo.json').Path
+Rezultāts: CommandNotFoundException
+> .\lab\check.cmd -ConfigPath (Resolve-Path -LiteralPath '.\lab\runtime\config-demo.json').Path
+Rezultāts: CommandNotFoundException
+> .\lab\start.cmd -ConfigPath (Resolve-Path -LiteralPath '.\lab\runtime\config-demo-invalid.json').Path
+Rezultāts: CommandNotFoundException
+
+Python 3.14.10
+> .\start.cmd -ConfigPath .\lab\runtime\config-demo.json
+> .\check.cmd -ConfigPath .\lab\runtime\config-demo.json
+PASS: http://127.0.0.1:8081 - LAN Party and health.json are available.
+check.cmd izejas kods: 0
+GET http://127.0.0.1:8081/ -> HTTP 200
+HTML marķieris: <p><strong>ISP CONFIG DEMO 04</strong></p>
+GET http://127.0.0.1:8081/health.json -> HTTP 200
+{"service":"isp-lab","type":"static-content-marker"}
+GET http://127.0.0.1:8080/ -> HTTP 200, kopijas marķiera nav
+Alternatīvā servera izvade:
+LAN Party: http://127.0.0.1:8081
+Site: lab/runtime/sites/config-demo
+Stop: Ctrl+C
+GET / 200
+GET /health.json 200
+GET / 200
+GET /health.json 200
+Alternatīvais serveris apturēts, ports 8081 ir brīvs.
+> .\start.cmd -ConfigPath .\lab\runtime\config-demo-invalid.json
+Startup failed: port must be an integer between 1024 and 65535
+Nederīgās konfigurācijas izejas kods: 1
+
+lab/config/server.json SHA-256 pirms un pēc: 98A1C943F2AA269FAE86FCA741476F89B0C1567B78E4B990A5D3FA905F01BA7B
+lab/site/index.html SHA-256 pirms un pēc: 65635C2E669F15DAEAF088DB32723FFDD9F387E7AB4ABEBF307B3E5D9B17FD99
+Oriģinālajai konfigurācijai un vietnei sakrīt visas 23 SHA-256 kontrolsummas un failu saraksts.
+Git diff izejas kods: 0
+Kopijā no 22 failiem mainīta tikai sākumlapa, ievietojot marķieri. UTF-8 pārbaude sekmīga.
+> powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\experiments\04-configuration\solution.ps1
+Atkārtotas sagatavošanas izejas kods: 1
+Testa mērķis jau pastāv: lab/runtime/sites/config-demo
+Atkārtota sagatavošana atteikta. Saglabāti visi 24 testa faili.

@@ -1,46 +1,87 @@
 # 05. Aizņemta porta diagnostika
 
-**Statuss:** nav veikts. **Izpildītājs:** vēl nav piešķirts.
+**Statuss:** veikts. AI diagnoze un risinājums apstiprināti praktiskā pārbaudē.
+
+**Izpilde:** uzdevums veikts ar Codex pēc lietotāja pieprasījuma. Grupas dalībnieka vārds jānorāda kopējā ieguldījumu uzskaitē.
 
 ## Mērķis
 
-Pārbaudīt, vai AI nosaka reproducējamu palaišanas kļūdu.
+Pārbaudīt, vai AI pēc faktiskās palaišanas kļūdas nosaka porta konfliktu un piedāvā drošu veidu, kā palaist otru LAN Party instanci.
 
 ## Priekšnosacījumi
 
-Pirmais serveris darbojas. Otro mēģina palaist atsevišķā terminālī; kļūdu saglabā evidence/.
+Windows PowerShell 5.1, Python 3.10+ un divi brīvi testa porti. Izmēģinājumam izvēlēti 18080 un 18081, jo pamata vietne jau darbojās uz 8080. Abas instances izmanto vienu servera kodu un vietnes saturu, katra darbojas atsevišķā Python procesā.
 
-## Izpildes kārtība
+## Kā atkārtot pārbaudi
 
-1. Fiksēt izmantotā stenda Git komitu, Python/PowerShell versiju un eksperimenta apstākļus.
-2. Sagatavot ievaddatus, pārskatīt `prompt.md` un tajā saglabāt precīzi nosūtīto uzvedni.
-3. Nosūtīt uzvedni izvēlētajam AI rīkam. Pierakstīt rīku, modeli (ja redzams) un izpildes datumu.
-4. Pilno sākotnējo atbildi saglabāt `response.md`, pirms labojumiem.
-5. Pārskatīt komandas un izpildīt tikai paredzētajā testa vidē. Iegūto kodu var pievienot šai mapei kā `solution.ps1`; kļūdaino sākotnējo variantu nedrīkst pazaudēt.
-6. Veikt zemāk norādītās pārbaudes, pierakstīt labojumus un saglabāt reālus pierādījumus `evidence/`.
-7. Aizpildīt rezultāta un secinājumu sadaļas. Tikai tad mainīt statusu.
+1. No repozitorija saknes pārbaudi, vai testa portiem nav klausītāju. Ja abi brīvi, sagatavo konfigurācijas, kuras vēl nepastāv.
+
+   ```powershell
+   netstat.exe -ano -p tcp | Select-String ':(18080|18081)\s+\S+\s+LISTENING'
+   New-Item -ItemType Directory -Force -Path .\lab\runtime\05-port-conflict | Out-Null
+
+   foreach ($case in @{ occupied = 18080; alternate = 18081 }.GetEnumerator()) {
+       $config = ".\lab\runtime\05-port-conflict\$($case.Key).json"
+       if (-not (Test-Path -LiteralPath $config)) {
+           @{ host = '127.0.0.1'; port = $case.Value; site_root = 'site' } |
+               ConvertTo-Json | Set-Content -LiteralPath $config -Encoding UTF8
+       }
+   }
+   ```
+
+2. Pirmajā terminālī palaid `start.cmd` ar konfigurāciju `occupied.json` un atstāj serveri darboties.
+
+   ```powershell
+   .\start.cmd -ConfigPath .\lab\runtime\05-port-conflict\occupied.json
+   ```
+
+3. Otrā terminālī izpildi to pašu palaišanas komandu un uzreiz pārbaudi `$LASTEXITCODE`. Sagaidāms `WinError 10048` un kods `1`. Pēc tam nosaki klausītāju.
+
+   ```powershell
+   $listeners = Get-NetTCPConnection -State Listen -LocalPort 18080
+   $listeners | Select-Object LocalAddress, LocalPort, OwningProcess
+   $listeners.OwningProcess | Sort-Object -Unique | ForEach-Object {
+       Get-CimInstance -ClassName Win32_Process -Filter "ProcessId = $_" |
+           Select-Object ProcessId, Name, ExecutablePath, CommandLine
+   }
+   ```
+
+   Ja `Get-NetTCPConnection` nav pieejama, izmanto `netstat.exe -ano -p tcp` un atrodi `LISTENING` rindu portam 18080. PID redzams pēdējā kolonnā.
+
+4. Otrajā terminālī palaid alternatīvo instanci. Kamēr darbojas abas, trešajā terminālī pārbaudi katru ar attiecīgo konfigurāciju. Sagaidāms `PASS` abām. Pēc pārbaudes apturi savas instances ar Ctrl+C to termināļos.
+
+   ```powershell
+   .\start.cmd -ConfigPath .\lab\runtime\05-port-conflict\alternate.json
+   ```
+
+   ```powershell
+   .\check.cmd -ConfigPath .\lab\runtime\05-port-conflict\occupied.json
+   .\check.cmd -ConfigPath .\lab\runtime\05-port-conflict\alternate.json
+   ```
 
 ## Pieņemšanas kritēriji
 
-- [ ] Sākotnējā kļūda ir reproducēta ar divām mūsu servera kopijām.
-- [ ] AI diagnoze ir salīdzināta ar faktisko porta klausītāju.
-- [ ] Ar citu brīvu portu serveris darbojas; sveši procesi nav apturēti.
+- [x] Otrā servera instance ar to pašu adresi `127.0.0.1:18080` atgrieza `WinError 10048` un izejas kodu `1`.
+- [x] `Get-NetTCPConnection` un `netstat` uzrādīja PID `28632`. To salīdzināja ar pirmās instances PID un palaišanas laiku. Procesa komandrinda norādīja uz `lab/server.py` un izmantoto konfigurāciju.
+- [x] Uz 18081 palaistā otrā instance izturēja `check.cmd` pārbaudi. Abas instances vienlaikus atbildēja ar HTTP 200. Pēc pārbaudes apturēja tikai abas eksperimenta instances.
 
 ## Pierādījumi
 
-Vēl nav savākti. Saglabāt izmantoto ievadu, komandu izvadi un vajadzīgos ekrānuzņēmumus. Skaidri marķēt sintētiskus testa datus. Neiekļaut paroles, tokenus vai privātus žurnālus.
+- [prompt.md](prompt.md) — atsevišķā Codex CLI sesijā nosūtītā uzvedne ar faktisko kļūdas tekstu un izmantoto konfigurāciju.
+- [response.md](response.md) — pilna sākotnējā atbilde un pārbaudes piezīmes.
+- [evidence/verification.txt](evidence/verification.txt) — faktiskā palaišanas kļūda, abu diagnostikas rīku izvade, divu klausītāju PID un HTTP rezultāti.
 
 ## Rezultāts
 
 | Lauks | Faktiskais rezultāts |
 | --- | --- |
-| Stenda komits un vides versijas | Nav aizpildīts |
-| AI rīks, modelis, izpildes datums | Nav aizpildīts |
-| Darbojās ar pirmo atbildi? | Nav pārbaudīts |
-| Atrastās kļūdas un veiktie labojumi | Nav pārbaudīts |
-| Pārbaudes un pierādījumu faili | Nav aizpildīts |
-| Atbilstība pieņemšanas kritērijiem | Nav pārbaudīta |
+| Stenda komits un vides versijas | `a9c18e185e04e76a1c73794718d666f52581b45b`, Windows PowerShell 5.1.19041.6456, Python 3.14.10 |
+| AI rīks, modelis, izpildes datums | OpenAI Codex CLI, `gpt-6.2-sol`, 01.12.2026 |
+| Pirmās atbildes rezultāts | Porta konflikta diagnoze apstiprināta. Piedāvātā konfigurācija un palaišanas komandas darbojās bez labojumiem. |
+| Pārbaudes precizējums | Brīvam portam `Get-NetTCPConnection` atgrieza `CmdletizationQuery_NotFound`. `netstat` un faktiskā palaišana apstiprināja, ka ports 18081 bija pieejams. |
+| Darbības pēc pārbaudes | Apturēja abus testa procesus. Pamata klausītājs uz 8080 saglabāja to pašu PID, un pamata konfigurācijas un vietnes Git diff bija tukšs. |
+| Atbilstība pieņemšanas kritērijiem | Izpildīti visi trīs. |
 
 ## Secinājumi
 
-Aizpildīt pēc eksperimenta: kur AI palīdzēja, kur kļūdījās un kāda cilvēka pārbaude bija nepieciešama.
+AI pareizi sasaistīja Windows kļūdu ar jau aizņemtu adresi un piedāvāja palaist otru instanci ar atsevišķu konfigurāciju. Salīdzinot klausītāja PID ar sākotnēji palaisto procesu, varēja apstiprināt konkrēto konflikta cēloni. Divi vienlaicīgi HTTP 200 apstiprināja risinājumu, un pamata vietne turpināja darboties.
