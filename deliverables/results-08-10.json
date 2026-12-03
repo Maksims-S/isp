@@ -1,12 +1,12 @@
 {
-  "authors": "",
-  "R08": "Gaida pārbaudi",
-  "S08": "AI atbilde iegūta",
-  "R09": "Gaida pārbaudi",
-  "S09": "AI atbilde iegūta",
+  "authors": "Deniss Ivanovs · Maksims Sokolovskis · Danils Dmitrijs Hvoina",
+  "R08": "Nē",
+  "S08": "Pieņemts pēc labojuma (11/11)",
+  "R09": "Jā",
+  "S09": "Pieņemts bez labojumiem (12/12)",
   "R10": "Jā",
   "S10": "Pieņemts bez labojumiem (13/13)",
-  "V08": "Faktiskā pārbaude Windows PowerShell 5.1 vidē tiek veikta ar experiments/run-windows-checks.cmd; rezultāts — experiments/08-backup/evidence/windows-checks.txt.",
-  "V09": "Faktiskā pārbaude Windows PowerShell 5.1 vidē tiek veikta ar experiments/run-windows-checks.cmd; rezultāts — experiments/09-restore/evidence/windows-checks.txt.",
+  "V08": "Pirmajā Windows PowerShell 5.1 palaišanā skripts **nedarbojās**: `solution.ps1:49 Unexpected token ','`. Hash literālis atradās metodes izsaukuma `$files.Add(...)` iekavās, un PowerShell 5.1 komatu `-f` operatora argumentos uztvēra kā metodes argumentu atdalītāju. Labojums — viena izteiksme iekavās; sākotnējais skripts saglabāts. Pēc labojuma visas 11 pārbaudes sekmīgas: arhīvā 23 faili un manifests, nav lieku failu, `runtime` vai `.git`, visi SHA-256 sakrīt ar oriģināliem un manifestu, otrā palaišana izveidoja jaunu arhīvu un pirmo nemainīja.",
+  "V09": "Ar labotā 08 arhīvu skripts darbojās bez labojumiem, 12/12 pārbaudes: visi 23 faili un SHA-256 sakrīt; atjaunotā vietne uz brīva porta 55763 atgrieza HTTP 200, un sākumlapas SHA-256 sakrita ar oriģinālu; pēc apzinātas `index.html` maiņas verifikācija atgrieza `MISMATCH` un kodu 1; arhīvs ar `../../` ceļu noraidīts; oriģinālais `lab/site` nav mainīts.",
   "V10": "Windows PowerShell 5.1 vidē visas 13 pārbaudes sekmīgas. -WhatIf neko neizdzēsa un parādīja tikai divus vecos failus; faktiskā palaišana izdzēsa tieši tos. Saglabājās robežas fails, jaunais fails, .txt fails, aizsargātais access.jsonl un fails apakšmapē. Ceļi lab\\runtime un cleanup-demo\\..\\.. tika noraidīti, junction mapē arī, un fails aiz junction netika izdzēsts. Skripts darbojās bez labojumiem."
 }

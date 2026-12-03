@@ -140,7 +140,7 @@ Izmantoti trīs AI rīki: **Claude** sarunas režīmā (Sonnet 5.5) eksperimento
 # Secinājumi
 
 1. **AI būtiski paātrina IT pārvaldības darbus.** Visos 10 piemēros AI dažu minūšu laikā sagatavoja lietojamu plānu, salīdzinājumu, skriptu vai analīzi.
-2. **Pirmā atbilde bieži nav galīgā.** No 10 eksperimentiem tikai daļā AI rezultāts darbojās bez labojumiem. Kļūdas bija tipiskas: platformas specifika (`$args` konflikts PowerShell), nepareizi pieņemti ceļi, pārāk kategoriski apgalvojumi un nepamatota cēloņa hipotēze.
+2. **Pirmā atbilde bieži nav galīgā.** Tikai 4 no 10 eksperimentiem (05, 06, 09, 10) AI rezultāts darbojās bez labojumiem. Kļūdas bija tipiskas: platformas specifika (`$args` konflikts 03, komats metodes izsaukumā 08), nepareizi pieņemti ceļi (04, 06), pārāk kategoriski apgalvojumi (02) un nepamatota cēloņa hipotēze (07).
 3. **Neatkarīga pārbaude ir obligāta.** Kļūdas atklāja tikai reāla palaišana, kontrolsummu salīdzināšana un neatkarīga datu skaitīšana. AI pašvērtējums nebija pietiekams.
 4. **Labi uzrakstīta uzvedne uzlabo drošību.** Ja uzvednē skaidri prasīts `-WhatIf`, ceļu validācija, nepārrakstīšana un aizsardzība pret reparse points, AI to ievieš.
 5. **Drošības riski ir reāli.** Datus pirms nosūtīšanas jāanonimizē, AI komandas jāizpilda tikai izolētā vidē, un AI aģentiem jādod minimālas tiesības.

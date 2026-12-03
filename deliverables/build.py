@@ -238,7 +238,7 @@ def build_pptx():
     box = s.shapes.add_textbox(Emu(914400), Emu(914400 * 2.3), Emu(914400 * 11.3), Emu(914400 * 3))
     tf = box.text_frame; tf.word_wrap = True
     for n, (text, size, color) in enumerate([(TITLE, 40, PRGB(0xFF, 0xFF, 0xFF)), (SUBTITLE, 20, PRGB(0x9E, 0xC5, 0xEA)),
-                                             ("Teorija · 10 praktiski eksperimenti ar ChatGPT tipa rīkiem", 18, PRGB(0xD0, 0xD8, 0xE0))]):
+                                             ("Teorija · 10 praktiski eksperimenti ar ChatGPT tipa rīkiem", 18, PRGB(0xD0, 0xD8, 0xE0))] + ([(results["authors"], 16, PRGB(0xD0, 0xD8, 0xE0))] if results.get("authors") else [])):
         p = tf.paragraphs[0] if n == 0 else tf.add_paragraph()
         p.text = text; p.font.size = PPt(size); p.font.color.rgb = color; p.font.bold = n == 0
         p.space_after = PPt(14)
@@ -297,7 +297,7 @@ def build_pptx():
             p = cell.text_frame.paragraphs[0]; p.font.size = PPt(13); p.font.bold = r == 0
             if r and c == 3:
                 p.font.color.rgb = GREEN if value == "Jā" else (ORANGE if value in ("Nē", "Daļēji") else GREY)
-    notes(s, "Tikai daļā gadījumu AI pirmā atbilde darbojās bez labojumiem. Tieši tas ir galvenais praktiskais secinājums.")
+    notes(s, "Tikai 4 no 10 (05, 06, 09, 10) AI pirmā atbilde darbojās bez labojumiem. Tieši tas ir galvenais praktiskais secinājums.")
 
     # 7 errors 03/04/06
     s = slide_base(prs, "Ko atklāja pārbaude: ieviešana un konfigurēšana", "Praktika · 03, 04, 06")
@@ -316,10 +316,10 @@ def build_pptx():
 
     # 9 backup / restore / cleanup
     s = slide_base(prs, "08–10 · Rezerves kopija, atjaunošana, tīrīšana", "Praktika · 08–10")
-    card(s, 0.5, 1.3, 4.0, 5.0, "08 · Kopija", ["ZipArchive, nevis Compress-Archive (5.1 ceļi ar \\)", "SHA-256 manifests", "CreateNew — nepārraksta", "Izlase (localStorage) nav iekļauta", "Rezultāts: " + results["S08"]])
+    card(s, 0.5, 1.3, 4.0, 5.0, "08 · Kopija", ["ZipArchive, nevis Compress-Archive (5.1 ceļi ar \\)", "SHA-256 manifests", "CreateNew — nepārraksta", "Kļūda 5.1: komats metodes izsaukumā → labots", "Rezultāts: " + results["S08"]])
     card(s, 4.67, 1.3, 4.0, 5.0, "09 · Atjaunošana", ["Tikai jaunā mapē", "Aizsardzība pret zip slip", "Bojāts fails → MISMATCH", "Atjaunotā vietne uz brīva porta", "Rezultāts: " + results["S09"]])
     card(s, 8.83, 1.3, 4.0, 5.0, "10 · Tīrīšana", ["Tikai cleanup-demo, bez rekursijas", "-WhatIf, robeža, access.jsonl", "Junction un ..\\.. noraidīti", "-NowUtc atkārtojamam testam", "Rezultāts: " + results["S10"]])
-    notes(s, "Labi uzrakstīta uzvedne (drošības prasības) → AI tās ievieš. Pārbaude: experiments/run-windows-checks.cmd.")
+    notes(s, "08: skripts Windows PowerShell 5.1 nepalaidās (sintakses kļūda), pēc vienas rindas labojuma 11/11. 09: 12/12, atjaunotā vietne darbojas, bojāts fails atpazīts. 10: 13/13, -WhatIf, robeža, junction. Pārbaude: experiments/run-windows-checks.cmd.")
 
     # 10 conclusions
     s = slide_base(prs, "Secinājumi", "Noslēgums")
