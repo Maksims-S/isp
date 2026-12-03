@@ -1,6 +1,6 @@
 # 08. Rezerves kopijas izveide
 
-**Statuss:** AI atbilde iegūta, skripts sagatavots; **gaida faktisko pārbaudi Windows vidē.**
+**Statuss:** pirmā Windows pārbaude atklāja AI skripta sintakses kļūdu; skripts labots, **gaida atkārtotu pārbaudi.**
 
 ## Mērķis
 
@@ -29,8 +29,9 @@ Kopīgais pārbaudes skripts izveido arhīvu, neatkarīgi salīdzina katru ierak
 ## Pierādījumi
 
 - [prompt.md](prompt.md) un [response.md](response.md) — nosūtītā uzvedne un nelabotā AI atbilde.
-- [solution.ps1](solution.ps1) — AI sagatavotais skripts.
-- `evidence/windows-checks.txt` — tiks izveidots Windows pārbaudē.
+- [solution.original.ps1](solution.original.ps1) — sākotnējais AI skripts (nedarbojas Windows PowerShell 5.1).
+- [solution.ps1](solution.ps1) — labotais skripts (viena rinda).
+- [evidence/windows-checks.txt](evidence/windows-checks.txt) — Windows pārbaudes izvade.
 
 ## Rezultāts
 
@@ -38,8 +39,8 @@ Kopīgais pārbaudes skripts izveido arhīvu, neatkarīgi salīdzina katru ierak
 | --- | --- |
 | Stenda komits un vides versijas | Tiks aizpildīts pēc Windows pārbaudes |
 | AI rīks, modelis, izpildes datums | Claude Code, `claude-opus-5-5`, 03.12.2026 |
-| Darbojās ar pirmo atbildi? | Nav pārbaudīts |
-| Atrastās kļūdas un veiktie labojumi | Nav pārbaudīts |
+| Darbojās ar pirmo atbildi? | Nē. Windows PowerShell 5.1.19041.5369 skriptu nevarēja parsēt: `solution.ps1:49 char:49 Unexpected token ','`. |
+| Atrastās kļūdas un veiktie labojumi | Rindā `$files.Add([pscustomobject]@{ path = '{0}/{1}' -f $source.Prefix, $relative ... })` hash literālis atrodas metodes izsaukuma iekavās, tāpēc PowerShell 5.1 komatu `-f` operatora argumentos uztvēra kā metodes argumentu atdalītāju. Labojums: izteiksme ielikta iekavās `('{0}/{1}' -f $source.Prefix, $relative)`. Sākotnējais variants saglabāts `solution.original.ps1`. |
 | Pārbaudes un pierādījumu faili | `evidence/windows-checks.txt` (pēc pārbaudes) |
 | Atbilstība pieņemšanas kritērijiem | Nav pārbaudīta |
 

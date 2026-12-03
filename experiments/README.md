@@ -11,9 +11,9 @@ Eksperimenti 01–06 ir veikti. 01 arhitektūras priekšlikums un 02 izvietošan
 | 5 | [Aizņemta porta diagnostika](05-port-conflict/README.md) | Veikts; pārbaudīts klausītāja PID, abas instances darbojas uz dažādiem portiem |
 | 6 | [Pieejamības uzraudzība](06-monitoring/README.md) | Veikts; pārbaudīta CSV izvade, stāvokļa maiņa un taimauts |
 | 7 | [HTTP žurnāla analīze](07-log-analysis/README.md) | Veikts; skaitļi apstiprināti, AI cēloņa hipotēze atspēkota un labota |
-| 8 | [Rezerves kopijas izveide](08-backup/README.md) | AI atbilde iegūta; gaida Windows pārbaudi |
-| 9 | [Atjaunošana no rezerves kopijas](09-restore/README.md) | AI atbilde iegūta; gaida Windows pārbaudi |
-| 10 | [Veco žurnālu tīrīšana](10-log-cleanup/README.md) | AI atbilde iegūta; gaida Windows pārbaudi |
+| 8 | [Rezerves kopijas izveide](08-backup/README.md) | Sintakses kļūda atrasta Windows pārbaudē un labota; gaida atkārtotu pārbaudi |
+| 9 | [Atjaunošana no rezerves kopijas](09-restore/README.md) | Gaida atkārtotu pārbaudi (atkarīgs no 08 arhīva) |
+| 10 | [Veco žurnālu tīrīšana](10-log-cleanup/README.md) | Veikts; skripts pieņemts bez labojumiem, 13/13 pārbaudes |
 
 Visiem piemēriem kopīgs stends: `lab/`. Eksperimenta plāns un faktiskā izpilde ir jāatšķir; sagatavots skripts vai testa ievads vēl nav iegūts AI rezultāts.
 

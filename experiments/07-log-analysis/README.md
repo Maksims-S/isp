@@ -40,6 +40,7 @@ Sintētiskais ievads [inputs/access.sample.jsonl](inputs/access.sample.jsonl) (8
 - [verify.py](verify.py) — neatkarīga pārbaude, kas neizmanto AI kodu.
 - [evidence/verification.txt](evidence/verification.txt) — faktiskā pārbaudes izvade.
 - [evidence/live-access.jsonl](evidence/live-access.jsonl) — faktisks stenda žurnāls (tikai `127.0.0.1`, personas datu nav).
+- [evidence/windows-checks.txt](evidence/windows-checks.txt) — AI PowerShell komandu izpilde Windows vidē.
 
 ## Rezultāts
 
@@ -50,7 +51,7 @@ Sintētiskais ievads [inputs/access.sample.jsonl](inputs/access.sample.jsonl) (8
 | Darbojās ar pirmo atbildi? | Skaitīšana un rindu atsauces — jā, bez kļūdām. Galvenā hipotēze — nē. |
 | Atrastās kļūdas un veiktie labojumi | AI hipotēzi H1 („visticamāk, HTML/CSS/JS atsaucas uz `missing-cover.jpg`") pasniedza kā visticamāko. Pārbaude parādīja, ka neviens vietnes fails uz šo attēlu neatsaucas un fails neeksistē. Labotais secinājums: 404 rada ārējs vai manuāls pieprasījums, vietne nav jālabo. AI atbildes 2. solī šāds variants bija paredzēts, tāpēc pārbaudes procedūra pati atklāja kļūdu. Faktiskajā žurnālā tas pats ceļš deva 404 tikai tad, kad pieprasījums bija nosūtīts manuāli. |
 | Pārbaudes un pierādījumu faili | `verify.py`, `evidence/verification.txt`, `evidence/live-access.jsonl` |
-| Atbilstība pieņemšanas kritērijiem | Izpildīti visi trīs. AI piedāvātās PowerShell skaitīšanas komandas pārbauda Windows pārbaudē (`experiments/run-windows-checks.ps1`). |
+| Atbilstība pieņemšanas kritērijiem | Izpildīti visi trīs. AI piedāvātās PowerShell komandas Windows PowerShell 5.1.19041.5369 vidē deva tos pašus skaitļus (3/3 PASS, [evidence/windows-checks.txt](evidence/windows-checks.txt)). |
 
 ## Secinājumi
 

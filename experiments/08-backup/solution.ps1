@@ -46,7 +46,7 @@ foreach ($source in $sources) {
         }
         $relative = $_.FullName.Substring($base.Length).Replace('\', '/')
         $files.Add([pscustomobject]@{
-            path   = '{0}/{1}' -f $source.Prefix, $relative
+            path   = ('{0}/{1}' -f $source.Prefix, $relative)   # labots: iekavas, skat. README
             size   = $_.Length
             sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
             full   = $_.FullName

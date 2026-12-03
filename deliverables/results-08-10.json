@@ -4,9 +4,9 @@
   "S08": "AI atbilde iegūta",
   "R09": "Gaida pārbaudi",
   "S09": "AI atbilde iegūta",
-  "R10": "Gaida pārbaudi",
-  "S10": "AI atbilde iegūta",
+  "R10": "Jā",
+  "S10": "Pieņemts bez labojumiem (13/13)",
   "V08": "Faktiskā pārbaude Windows PowerShell 5.1 vidē tiek veikta ar experiments/run-windows-checks.cmd; rezultāts — experiments/08-backup/evidence/windows-checks.txt.",
   "V09": "Faktiskā pārbaude Windows PowerShell 5.1 vidē tiek veikta ar experiments/run-windows-checks.cmd; rezultāts — experiments/09-restore/evidence/windows-checks.txt.",
-  "V10": "Faktiskā pārbaude Windows PowerShell 5.1 vidē tiek veikta ar experiments/run-windows-checks.cmd; rezultāts — experiments/10-log-cleanup/evidence/windows-checks.txt."
+  "V10": "Windows PowerShell 5.1 vidē visas 13 pārbaudes sekmīgas. -WhatIf neko neizdzēsa un parādīja tikai divus vecos failus; faktiskā palaišana izdzēsa tieši tos. Saglabājās robežas fails, jaunais fails, .txt fails, aizsargātais access.jsonl un fails apakšmapē. Ceļi lab\\runtime un cleanup-demo\\..\\.. tika noraidīti, junction mapē arī, un fails aiz junction netika izdzēsts. Skripts darbojās bez labojumiem."
 }
