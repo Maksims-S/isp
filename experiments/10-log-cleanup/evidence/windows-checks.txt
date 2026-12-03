@@ -1,0 +1,77 @@
+10. Veco žurnālu tīrīšana — faktiskā pārbaude
+Datums (UTC): 2026-12-03 11:37:03
+Stenda komits: 0905ba0ca0d6235cca91e47ea523463b07ae0c2d
+Windows PowerShell: 5.1.19041.5369; OS: Microsoft Windows NT 10.0.19045.0; Python: Python 3.12.0
+
+> powershell.exe -File experiments\10-log-cleanup\solution.ps1 -CreateDemo -Days 7 -NowUtc 2026-12-03T12:00:00Z
+  Demo set created in <repo>\lab\runtime\cleanup-demo (NowUtc 2026-12-03T12:00:00.0000000Z, Days 7).
+  [izejas kods: 0]
+Faili pirms: access.jsonl, boundary.jsonl, nested\old-nested.jsonl, new-1d.jsonl, old-30d.jsonl, old-8d.jsonl, old-notes.txt
+> powershell.exe -File experiments\10-log-cleanup\solution.ps1 -Days 7 -NowUtc 2026-12-03T12:00:00Z -WhatIf
+  Folder: <repo>\lab\runtime\cleanup-demo
+  Cutoff: 2026-11-26T12:00:00.0000000Z (files strictly older are removed)
+  KEEP    access.jsonl           2026-11-03T12:00:00Z  protected active log
+  KEEP    boundary.jsonl         2026-11-26T12:00:00Z  not older than cutoff
+  KEEP    new-1d.jsonl           2026-12-02T12:00:00Z  not older than cutoff
+  What if: Performing the operation "Remove old log" on target "<repo>\lab\runtime\cleanup-demo\old-30d.jsonl".
+  WOULD DELETE old-30d.jsonl     2026-11-03T12:00:00Z
+  What if: Performing the operation "Remove old log" on target "<repo>\lab\runtime\cleanup-demo\old-8d.jsonl".
+  WOULD DELETE old-8d.jsonl      2026-11-25T12:00:00Z
+  KEEP    old-notes.txt          2026-11-03T12:00:00Z  other extension
+  Deleted: 0; kept: 4. Subfolders are not processed.
+  [izejas kods: 0]
+PASS: -WhatIf neko neizdzēš 
+PASS: -WhatIf rāda tikai old-30d.jsonl un old-8d.jsonl old-30d.jsonl, old-8d.jsonl
+> powershell.exe -File experiments\10-log-cleanup\solution.ps1 -Days 7 -NowUtc 2026-12-03T12:00:00Z
+  Folder: <repo>\lab\runtime\cleanup-demo
+  Cutoff: 2026-11-26T12:00:00.0000000Z (files strictly older are removed)
+  KEEP    access.jsonl           2026-11-03T12:00:00Z  protected active log
+  KEEP    boundary.jsonl         2026-11-26T12:00:00Z  not older than cutoff
+  KEEP    new-1d.jsonl           2026-12-02T12:00:00Z  not older than cutoff
+  DELETED old-30d.jsonl          2026-11-03T12:00:00Z
+  DELETED old-8d.jsonl           2026-11-25T12:00:00Z
+  KEEP    old-notes.txt          2026-11-03T12:00:00Z  other extension
+  Deleted: 2; kept: 4. Subfolders are not processed.
+  [izejas kods: 0]
+Faili pēc: access.jsonl, boundary.jsonl, nested\old-nested.jsonl, new-1d.jsonl, old-notes.txt
+PASS: izdzēsti tieši old-30d.jsonl un old-8d.jsonl old-30d.jsonl, old-8d.jsonl
+PASS: saglabāts boundary.jsonl 
+PASS: saglabāts new-1d.jsonl 
+PASS: saglabāts old-notes.txt 
+PASS: saglabāts access.jsonl 
+PASS: saglabāts nested\old-nested.jsonl 
+> powershell.exe -File experiments\10-log-cleanup\solution.ps1 -Path <repo>\lab\runtime -Days 7
+  Refused: path is outside <repo>\lab\runtime\cleanup-demo : <repo>\lab\runtime
+  At <repo>\experiments\10-log-cleanup\solution.ps1:38 char:25
+  + ... ot $inside) { throw "Refused: path is outside $allowedRoot : $full" }
+  +                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      + CategoryInfo          : OperationStopped: (Refused: path i...roj\lab\runtime:String) [], RuntimeException
+      + FullyQualifiedErrorId : Refused: path is outside <repo>\lab\runtime\cleanup-demo : G:\unik\ 
+     isp\isp-proj\lab\runtime
+   
+  [izejas kods: 1]
+PASS: ceļš ārpus cleanup-demo (lab\runtime) noraidīts 
+> powershell.exe -File experiments\10-log-cleanup\solution.ps1 -Path <repo>\lab\runtime\cleanup-demo\..\.. -Days 7
+  Refused: path is outside <repo>\lab\runtime\cleanup-demo : <repo>\lab
+  At <repo>\experiments\10-log-cleanup\solution.ps1:38 char:25
+  + ... ot $inside) { throw "Refused: path is outside $allowedRoot : $full" }
+  +                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      + CategoryInfo          : OperationStopped: (Refused: path i...sp\isp-proj\lab:String) [], RuntimeException
+      + FullyQualifiedErrorId : Refused: path is outside <repo>\lab\runtime\cleanup-demo : G:\unik\ 
+     isp\isp-proj\lab
+   
+  [izejas kods: 1]
+PASS: ceļš ar ..\.. noraidīts 
+Izveidots junction: cleanup-demo\link -> cleanup-victim (vecs .jsonl fails)
+> powershell.exe -File experiments\10-log-cleanup\solution.ps1 -Path <repo>\lab\runtime\cleanup-demo\link -Days 7
+  Refused: reparse point in path: <repo>\lab\runtime\cleanup-demo\link
+  At <repo>\experiments\10-log-cleanup\solution.ps1:46 char:13
+  +             throw "Refused: reparse point in path: $current"
+  +             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      + CategoryInfo          : OperationStopped: (Refused: repars...eanup-demo\link:String) [], RuntimeException
+      + FullyQualifiedErrorId : Refused: reparse point in path: <repo>\lab\runtime\cleanup-demo\lin 
+     k
+   
+  [izejas kods: 1]
+PASS: junction (reparse point) mapē noraidīts 
+PASS: fails aiz junction nav izdzēsts 

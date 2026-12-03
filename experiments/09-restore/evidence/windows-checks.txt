@@ -1,0 +1,15 @@
+09. Atjaunošana no rezerves kopijas — faktiskā pārbaude
+Datums (UTC): 2026-12-03 11:37:03
+Stenda komits: 0905ba0ca0d6235cca91e47ea523463b07ae0c2d
+Windows PowerShell: 5.1.19041.5369; OS: Microsoft Windows NT 10.0.19045.0; Python: Python 3.12.0
+
+Arhīvs no 08: 
+> powershell.exe -File experiments\09-restore\solution.ps1 -ArchivePath 
+  <repo>\experiments\09-restore\solution.ps1 : Missing an argument for parameter 'ArchivePath'. Spec
+  ify a parameter of type 'System.String' and try again.
+      + CategoryInfo          : InvalidArgument: (:) [solution.ps1], ParentContainsErrorRecordException
+      + FullyQualifiedErrorId : MissingArgument,solution.ps1
+   
+  [izejas kods: 1]
+FAIL: atjaunošana beidzas ar kodu 0 un RESULT: OK 
+KĻŪDA (sadaļa pārtraukta): Cannot find path '<repo>\lab\runtime\sites' because it does not exist. [rinda 182]

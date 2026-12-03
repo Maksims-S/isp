@@ -1,0 +1,44 @@
+08. Rezerves kopijas izveide — faktiskā pārbaude
+Datums (UTC): 2026-12-03 11:37:01
+Stenda komits: 0905ba0ca0d6235cca91e47ea523463b07ae0c2d
+Windows PowerShell: 5.1.19041.5369; OS: Microsoft Windows NT 10.0.19045.0; Python: Python 3.12.0
+
+> powershell.exe -File experiments\08-backup\solution.ps1 
+  At <repo>\experiments\08-backup\solution.ps1:49 char:49
+  +             path   = '{0}/{1}' -f $source.Prefix, $relative
+  +                                                 ~
+  Unexpected token ',' in expression or statement.
+  At <repo>\experiments\08-backup\solution.ps1:49 char:49
+  +             path   = '{0}/{1}' -f $source.Prefix, $relative
+  +                                                 ~
+  The hash literal was incomplete.
+  At <repo>\experiments\08-backup\solution.ps1:49 char:60
+  +             path   = '{0}/{1}' -f $source.Prefix, $relative
+  +                                                            ~
+  Missing ')' in method call.
+  At <repo>\experiments\08-backup\solution.ps1:50 char:13
+  +             size   = $_.Length
+  +             ~~~~
+  Unexpected token 'size' in expression or statement.
+  At <repo>\experiments\08-backup\solution.ps1:37 char:31
+  + foreach ($source in $sources) {
+  +                               ~
+  Missing closing '}' in statement block or type definition.
+  At <repo>\experiments\08-backup\solution.ps1:53 char:10
+  +         })
+  +          ~
+  Unexpected token ')' in expression or statement.
+  At <repo>\experiments\08-backup\solution.ps1:54 char:5
+  +     }
+  +     ~
+  Unexpected token '}' in expression or statement.
+  At <repo>\experiments\08-backup\solution.ps1:55 char:1
+  + }
+  + ~
+  Unexpected token '}' in expression or statement.
+      + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+      + FullyQualifiedErrorId : UnexpectedToken
+   
+  [izejas kods: 1]
+FAIL: pirmā palaišana beidzas ar kodu 0 
+KĻŪDA (sadaļa pārtraukta): Cannot find path '<repo>\lab\runtime\backups' because it does not exist. [rinda 125]
