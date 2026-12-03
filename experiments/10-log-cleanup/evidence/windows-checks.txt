@@ -1,6 +1,6 @@
 10. Veco žurnālu tīrīšana — faktiskā pārbaude
-Datums (UTC): 2026-12-03 11:37:03
-Stenda komits: 0905ba0ca0d6235cca91e47ea523463b07ae0c2d
+Datums (UTC): 2026-12-03 11:50:42
+Stenda komits: ca0597a2446a246cbc1a0c786462d6a11a823cff
 Windows PowerShell: 5.1.19041.5369; OS: Microsoft Windows NT 10.0.19045.0; Python: Python 3.12.0
 
 > powershell.exe -File experiments\10-log-cleanup\solution.ps1 -CreateDemo -Days 7 -NowUtc 2026-12-03T12:00:00Z
@@ -46,8 +46,7 @@ PASS: saglabāts nested\old-nested.jsonl
   + ... ot $inside) { throw "Refused: path is outside $allowedRoot : $full" }
   +                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
       + CategoryInfo          : OperationStopped: (Refused: path i...roj\lab\runtime:String) [], RuntimeException
-      + FullyQualifiedErrorId : Refused: path is outside <repo>\lab\runtime\cleanup-demo : G:\unik\ 
-     isp\isp-proj\lab\runtime
+      + FullyQualifiedErrorId : Refused: path is outside <repo>\lab\runtime\cleanup-demo : <repo>\lab\runtime
    
   [izejas kods: 1]
 PASS: ceļš ārpus cleanup-demo (lab\runtime) noraidīts 
@@ -57,8 +56,7 @@ PASS: ceļš ārpus cleanup-demo (lab\runtime) noraidīts
   + ... ot $inside) { throw "Refused: path is outside $allowedRoot : $full" }
   +                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
       + CategoryInfo          : OperationStopped: (Refused: path i...sp\isp-proj\lab:String) [], RuntimeException
-      + FullyQualifiedErrorId : Refused: path is outside <repo>\lab\runtime\cleanup-demo : G:\unik\ 
-     isp\isp-proj\lab
+      + FullyQualifiedErrorId : Refused: path is outside <repo>\lab\runtime\cleanup-demo : <repo>\lab
    
   [izejas kods: 1]
 PASS: ceļš ar ..\.. noraidīts 
@@ -69,8 +67,7 @@ Izveidots junction: cleanup-demo\link -> cleanup-victim (vecs .jsonl fails)
   +             throw "Refused: reparse point in path: $current"
   +             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
       + CategoryInfo          : OperationStopped: (Refused: repars...eanup-demo\link:String) [], RuntimeException
-      + FullyQualifiedErrorId : Refused: reparse point in path: <repo>\lab\runtime\cleanup-demo\lin 
-     k
+      + FullyQualifiedErrorId : Refused: reparse point in path: <repo>\lab\runtime\cleanup-demo\link
    
   [izejas kods: 1]
 PASS: junction (reparse point) mapē noraidīts 

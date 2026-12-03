@@ -1,44 +1,31 @@
 08. Rezerves kopijas izveide — faktiskā pārbaude
-Datums (UTC): 2026-12-03 11:37:01
-Stenda komits: 0905ba0ca0d6235cca91e47ea523463b07ae0c2d
+Datums (UTC): 2026-12-03 11:50:34
+Stenda komits: ca0597a2446a246cbc1a0c786462d6a11a823cff
 Windows PowerShell: 5.1.19041.5369; OS: Microsoft Windows NT 10.0.19045.0; Python: Python 3.12.0
 
 > powershell.exe -File experiments\08-backup\solution.ps1 
-  At <repo>\experiments\08-backup\solution.ps1:49 char:49
-  +             path   = '{0}/{1}' -f $source.Prefix, $relative
-  +                                                 ~
-  Unexpected token ',' in expression or statement.
-  At <repo>\experiments\08-backup\solution.ps1:49 char:49
-  +             path   = '{0}/{1}' -f $source.Prefix, $relative
-  +                                                 ~
-  The hash literal was incomplete.
-  At <repo>\experiments\08-backup\solution.ps1:49 char:60
-  +             path   = '{0}/{1}' -f $source.Prefix, $relative
-  +                                                            ~
-  Missing ')' in method call.
-  At <repo>\experiments\08-backup\solution.ps1:50 char:13
-  +             size   = $_.Length
-  +             ~~~~
-  Unexpected token 'size' in expression or statement.
-  At <repo>\experiments\08-backup\solution.ps1:37 char:31
-  + foreach ($source in $sources) {
-  +                               ~
-  Missing closing '}' in statement block or type definition.
-  At <repo>\experiments\08-backup\solution.ps1:53 char:10
-  +         })
-  +          ~
-  Unexpected token ')' in expression or statement.
-  At <repo>\experiments\08-backup\solution.ps1:54 char:5
-  +     }
-  +     ~
-  Unexpected token '}' in expression or statement.
-  At <repo>\experiments\08-backup\solution.ps1:55 char:1
-  + }
-  + ~
-  Unexpected token '}' in expression or statement.
-      + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
-      + FullyQualifiedErrorId : UnexpectedToken
-   
-  [izejas kods: 1]
-FAIL: pirmā palaišana beidzas ar kodu 0 
-KĻŪDA (sadaļa pārtraukta): Cannot find path '<repo>\lab\runtime\backups' because it does not exist. [rinda 125]
+  Archive:  <repo>\lab\runtime\backups\lan-party-20261203T115035053Z-c8e46b4d.zip
+  Manifest: <repo>\lab\runtime\backups\lan-party-20261203T115035053Z-c8e46b4d.manifest.json
+  Files:    23 (1043103 bytes)
+  [izejas kods: 0]
+PASS: pirmā palaišana beidzas ar kodu 0 
+PASS: izveidots tieši viens jauns ZIP 
+Arhīva ieraksti: 24 (sagaidāms 23 faili + manifest.json)
+PASS: arhīvā ir visi lab/site un lab/config faili 
+PASS: arhīvā nav lieku failu 
+PASS: arhīvā nav runtime/ vai .git ierakstu 
+PASS: visi ceļi relatīvi ar /, bez \ un .. 
+PASS: katra arhīva faila SHA-256 sakrīt ar oriģinālu 
+PASS: manifestā ir visi faili 
+PASS: manifesta SHA-256 sakrīt ar neatkarīgi aprēķinātiem 
+Manifesta paraugs (pirmie 3 ieraksti):
+  386199ebe7b5451970c2f67c967adc7d4a0878023a46f23d748dfa9f4d47141c  site/assets/app.js
+  318eaabb4443809bcdeff407dfb0ec6d4097fb310c32403700a43e209070df23  site/assets/favicon.svg
+  6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573  site/assets/fonts/OFL.txt
+> powershell.exe -File experiments\08-backup\solution.ps1 
+  Archive:  <repo>\lab\runtime\backups\lan-party-20261203T115037460Z-5f248293.zip
+  Manifest: <repo>\lab\runtime\backups\lan-party-20261203T115037460Z-5f248293.manifest.json
+  Files:    23 (1043103 bytes)
+  [izejas kods: 0]
+PASS: otrā palaišana izveido otru arhīvu 
+PASS: pirmais arhīvs nav mainīts 

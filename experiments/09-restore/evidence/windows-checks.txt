@@ -1,15 +1,40 @@
 09. Atjaunošana no rezerves kopijas — faktiskā pārbaude
-Datums (UTC): 2026-12-03 11:37:03
-Stenda komits: 0905ba0ca0d6235cca91e47ea523463b07ae0c2d
+Datums (UTC): 2026-12-03 11:50:37
+Stenda komits: ca0597a2446a246cbc1a0c786462d6a11a823cff
 Windows PowerShell: 5.1.19041.5369; OS: Microsoft Windows NT 10.0.19045.0; Python: Python 3.12.0
 
-Arhīvs no 08: 
-> powershell.exe -File experiments\09-restore\solution.ps1 -ArchivePath 
-  <repo>\experiments\09-restore\solution.ps1 : Missing an argument for parameter 'ArchivePath'. Spec
-  ify a parameter of type 'System.String' and try again.
-      + CategoryInfo          : InvalidArgument: (:) [solution.ps1], ParentContainsErrorRecordException
-      + FullyQualifiedErrorId : MissingArgument,solution.ps1
-   
+Arhīvs no 08: <repo>\lab\runtime\backups\lan-party-20261203T115035053Z-c8e46b4d.zip
+> powershell.exe -File experiments\09-restore\solution.ps1 -ArchivePath <repo>\lab\runtime\backups\lan-party-20261203T115035053Z-c8e46b4d.zip
+  Restored to: <repo>\lab\runtime\sites\restore-demo-20261203T115038Z-1d171a
+  Checked 23 manifest entries.
+  RESULT: OK - all files present and SHA-256 match.
+  Config:      <repo>\lab\runtime\09-restore\restore-demo-20261203T115038Z-1d171a.json (port 55763)
+  Start:       .\start.cmd -ConfigPath "<repo>\lab\runtime\09-restore\restore-demo-20261203T115038Z-1d171a.json"
+  Check:       .\check.cmd -ConfigPath "<repo>\lab\runtime\09-restore\restore-demo-20261203T115038Z-1d171a.json"
+  [izejas kods: 0]
+PASS: atjaunošana beidzas ar kodu 0 un RESULT: OK 
+PASS: izveidota tieši viena jauna restore-demo mape 
+PASS: atjaunotie site faili sakrīt ar oriģinālu 
+PASS: izveidota alternatīva konfigurācija 
+Palaiž atjaunoto vietni: Start-Lab.ps1 (to pašu izsauc start.cmd) -ConfigPath <config> (ports 55763)
+> powershell.exe -File lab\scripts\Test-Lab.ps1 -ConfigPath <repo>\lab\runtime\09-restore\restore-demo-20261203T115038Z-1d171a.json
+  PASS: http://127.0.0.1:55763 - LAN Party and health.json are available.
+  [izejas kods: 0]
+PASS: check (Test-Lab.ps1, ko izsauc check.cmd) atjaunotajai vietnei: PASS 
+  HTTP sākumlapas SHA-256: 65635c2e669f15daeaf088db32723ffdd9f387e7ab4abebf307b3e5d9b17fd99
+  lab\site\index.html SHA-256: 65635c2e669f15daeaf088db32723ffdd9f387e7ab4abebf307b3e5d9b17fd99
+PASS: HTTP sākumlapa baitu līmenī sakrīt ar oriģinālo index.html HTTP 200
+Testa serveris apturēts.
+Apzināti mainīts atjaunotais site\index.html (pievienota rinda).
+> powershell.exe -File experiments\09-restore\solution.ps1 -VerifyPath <repo>\lab\runtime\sites\restore-demo-20261203T115038Z-1d171a -ManifestPath <repo>\lab\runtime\backups\lan-party-20261203T115035053Z-c8e46b4d.manifest.json
+  Checked 23 manifest entries.
+  MISMATCH site/index.html
+  RESULT: FAIL - 1 problem(s).
   [izejas kods: 1]
-FAIL: atjaunošana beidzas ar kodu 0 un RESULT: OK 
-KĻŪDA (sadaļa pārtraukta): Cannot find path '<repo>\lab\runtime\sites' because it does not exist. [rinda 182]
+PASS: bojāts fails atpazīts: kods 1 un MISMATCH site/index.html 
+> powershell.exe -File experiments\09-restore\solution.ps1 -ArchivePath <repo>\lab\runtime\09-restore\evil.zip
+  ERROR: Unsafe path in archive: ../../escaped.txt
+  [izejas kods: 1]
+PASS: arhīvs ar ../ ceļu noraidīts 
+PASS: ārpus mapes nekas nav izveidots 
+PASS: oriģinālais lab\site nav mainīts 

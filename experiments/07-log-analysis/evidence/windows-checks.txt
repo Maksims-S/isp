@@ -1,6 +1,6 @@
 07. HTTP žurnāla analīze — AI PowerShell komandu pārbaude Windows vidē
-Datums (UTC): 2026-12-03 11:37:01
-Stenda komits: 0905ba0ca0d6235cca91e47ea523463b07ae0c2d
+Datums (UTC): 2026-12-03 11:50:34
+Stenda komits: ca0597a2446a246cbc1a0c786462d6a11a823cff
 Windows PowerShell: 5.1.19041.5369; OS: Microsoft Windows NT 10.0.19045.0; Python: Python 3.12.0
 
 Ievads: experiments\07-log-analysis\inputs\access.sample.jsonl (sintētisks). AI komandās ceļš lab\runtime\logs\access.jsonl aizstāts ar šo failu.
