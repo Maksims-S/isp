@@ -1,0 +1,12 @@
+{
+  "authors": "",
+  "R08": "Gaida pārbaudi",
+  "S08": "AI atbilde iegūta",
+  "R09": "Gaida pārbaudi",
+  "S09": "AI atbilde iegūta",
+  "R10": "Gaida pārbaudi",
+  "S10": "AI atbilde iegūta",
+  "V08": "Faktiskā pārbaude Windows PowerShell 5.1 vidē tiek veikta ar experiments/run-windows-checks.cmd; rezultāts — experiments/08-backup/evidence/windows-checks.txt.",
+  "V09": "Faktiskā pārbaude Windows PowerShell 5.1 vidē tiek veikta ar experiments/run-windows-checks.cmd; rezultāts — experiments/09-restore/evidence/windows-checks.txt.",
+  "V10": "Faktiskā pārbaude Windows PowerShell 5.1 vidē tiek veikta ar experiments/run-windows-checks.cmd; rezultāts — experiments/10-log-cleanup/evidence/windows-checks.txt."
+}

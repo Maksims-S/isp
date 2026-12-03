@@ -1,0 +1,50 @@
+07. HTTP žurnāla analīze — faktiskā pārbaudes izvade (03.12.2026)
+Stenda komits: a2738cc7dd795c867c606d866c63b11cd098abd4
+AI rīks: Claude Code, modelis claude-opus-5-5.
+Pārbaudes vide: Linux, Python 3.14.9. Windows PowerShell komandas no AI atbildes šeit netika izpildītas (skat. evidence/windows-checks.txt pēc Windows pārbaudes).
+
+1) Sintētiskais ievads — neatkarīga AI apgalvojumu pārbaude
+> python experiments/07-log-analysis/verify.py
+Ievads: experiments/07-log-analysis/inputs/access.sample.jsonl
+Rindas: 8
+
+Statusi (neatkarīgs skaits):
+  200: 4 rindas [1, 2, 5, 8]
+  404: 4 rindas [3, 4, 6, 7]
+404 pēc ceļa:
+  3x /assets/images/missing-cover.jpg
+  1x /unknown-page.html
+
+PASS: kopējais pieprasījumu skaits (expected 8, actual 8)
+PASS: statusa 200 rindas (expected [1, 2, 5, 8], actual [1, 2, 5, 8])
+PASS: statusa 404 rindas (expected [3, 4, 6, 7], actual [3, 4, 6, 7])
+PASS: citu statusu nav (expected {200, 404}, actual {200, 404})
+PASS: /assets/images/missing-cover.jpg 404 rindas (expected [3, 4, 6], actual [3, 4, 6])
+PASS: /unknown-page.html 404 rindas (expected [7], actual [7])
+PASS: klienti (expected {'127.0.0.1'}, actual {'127.0.0.1'})
+PASS: metodes (expected {'GET'}, actual {'GET'})
+PASS: skenēšanai raksturīgu ceļu rindas (expected [], actual [])
+
+H1 pārbaude: missing-cover.jpg eksistē vietnē: False
+Atsauces uz missing-cover / unknown-page vietnes failos: nav
+PASS: trūkstošā attēla fails neeksistē (expected False, actual False)
+
+10/10 pārbaudes sekmīgas.
+Izejas kods: 0
+
+2) Faktisks stenda žurnāls (lab/server.py uz porta 18087, pieprasījumi ar curl)
+> curl / , /assets/style.css, /assets/app.js, 2x /assets/images/missing-cover.jpg, /health.json
+LAN Party: http://127.0.0.1:18087
+Site: <repo>/lab/site
+Stop: Ctrl+C
+GET / 200
+GET /assets/style.css 200
+GET /assets/app.js 200
+127.0.0.1 - - [03/Dec/2026 13:14:33] code 404, message File not found
+GET /assets/images/missing-cover.jpg 404
+127.0.0.1 - - [03/Dec/2026 13:14:33] code 404, message File not found
+GET /assets/images/missing-cover.jpg 404
+GET /health.json 200
+Žurnāls saglabāts: evidence/live-access.jsonl
+Statusi: {200: 4, 404: 2}
+404 pēc ceļa: {'/assets/images/missing-cover.jpg': 2}

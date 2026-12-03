@@ -1,8 +1,8 @@
 # Uzvedne — Atjaunošana no rezerves kopijas
 
-Šī ir sagatave. Pirms nosūtīšanas aizstāt vietturus ar faktiskajiem datiem; pēc tam saglabāt precīzu nosūtīto tekstu.
+Precīzs teksts, kas 03.12.2026 nosūtīts Claude Code sesijā.
 
-## Nosūtāmais teksts
+## Nosūtītais teksts
 
 Atbildi latviešu valodā.
 

@@ -1,0 +1,6 @@
+{"timestamp": "2026-12-03T11:14:33.065083+00:00", "client": "127.0.0.1", "method": "GET", "path": "/", "status": 200}
+{"timestamp": "2026-12-03T11:14:33.070103+00:00", "client": "127.0.0.1", "method": "GET", "path": "/assets/style.css", "status": 200}
+{"timestamp": "2026-12-03T11:14:33.075207+00:00", "client": "127.0.0.1", "method": "GET", "path": "/assets/app.js", "status": 200}
+{"timestamp": "2026-12-03T11:14:33.080171+00:00", "client": "127.0.0.1", "method": "GET", "path": "/assets/images/missing-cover.jpg", "status": 404}
+{"timestamp": "2026-12-03T11:14:33.084971+00:00", "client": "127.0.0.1", "method": "GET", "path": "/assets/images/missing-cover.jpg", "status": 404}
+{"timestamp": "2026-12-03T11:14:33.090109+00:00", "client": "127.0.0.1", "method": "GET", "path": "/health.json", "status": 200}

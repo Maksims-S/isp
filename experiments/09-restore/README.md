@@ -1,24 +1,24 @@
 # 09. Atjaunošana no rezerves kopijas
 
-**Statuss:** nav veikts. **Izpildītājs:** vēl nav piešķirts.
+**Statuss:** AI atbilde iegūta, skripts sagatavots; **gaida faktisko pārbaudi Windows vidē.**
 
 ## Mērķis
 
-Pierādīt, ka no iepriekšējās kopijas var atjaunot pareizu saturu.
+Pierādīt, ka no 08 rezerves kopijas var atjaunot pareizu saturu izolētā mapē.
 
 ## Priekšnosacījumi
 
-08-backup faktiskā kopija un manifests. Neizmanto pieņēmumus par vēl neizveidota arhīva struktūru.
+Windows PowerShell 5.1 un Python 3.10+. Visi testa faili tiek veidoti zem `lab/runtime/` (Git to ignorē).
 
-## Izpildes kārtība
+## Kā izpildīt pārbaudi
 
-1. Fiksēt izmantotā stenda Git komitu, Python/PowerShell versiju un eksperimenta apstākļus.
-2. Sagatavot ievaddatus, pārskatīt `prompt.md` un tajā saglabāt precīzi nosūtīto uzvedni.
-3. Nosūtīt uzvedni izvēlētajam AI rīkam. Pierakstīt rīku, modeli (ja redzams) un izpildes datumu.
-4. Pilno sākotnējo atbildi saglabāt `response.md`, pirms labojumiem.
-5. Pārskatīt komandas un izpildīt tikai paredzētajā testa vidē. Iegūto kodu var pievienot šai mapei kā `solution.ps1`; kļūdaino sākotnējo variantu nedrīkst pazaudēt.
-6. Veikt zemāk norādītās pārbaudes, pierakstīt labojumus un saglabāt reālus pierādījumus `evidence/`.
-7. Aizpildīt rezultāta un secinājumu sadaļas. Tikai tad mainīt statusu.
+No repozitorija saknes Windows datorā:
+
+```powershell
+.\experiments\run-windows-checks.cmd
+```
+
+Kopīgais pārbaudes skripts atjauno 08 arhīvu, salīdzina failus ar oriģinālu, palaiž atjaunoto vietni uz brīva porta, salīdzina HTTP sākumlapu baitu līmenī, sabojā vienu failu un pārbauda, ka tas tiek atpazīts, kā arī pārbauda arhīvu ar `../` ceļu. Izvade tiek saglabāta `evidence/windows-checks.txt`. Komandas atsevišķai manuālai atkārtošanai ir [response.md](response.md).
 
 ## Pieņemšanas kritēriji
 
@@ -28,19 +28,21 @@ Pierādīt, ka no iepriekšējās kopijas var atjaunot pareizu saturu.
 
 ## Pierādījumi
 
-Vēl nav savākti. Saglabāt izmantoto ievadu, komandu izvadi un vajadzīgos ekrānuzņēmumus. Skaidri marķēt sintētiskus testa datus. Neiekļaut paroles, tokenus vai privātus žurnālus.
+- [prompt.md](prompt.md) un [response.md](response.md) — nosūtītā uzvedne un nelabotā AI atbilde.
+- [solution.ps1](solution.ps1) — AI sagatavotais skripts.
+- `evidence/windows-checks.txt` — tiks izveidots Windows pārbaudē.
 
 ## Rezultāts
 
 | Lauks | Faktiskais rezultāts |
 | --- | --- |
-| Stenda komits un vides versijas | Nav aizpildīts |
-| AI rīks, modelis, izpildes datums | Nav aizpildīts |
+| Stenda komits un vides versijas | Tiks aizpildīts pēc Windows pārbaudes |
+| AI rīks, modelis, izpildes datums | Claude Code, `claude-opus-5-5`, 03.12.2026 |
 | Darbojās ar pirmo atbildi? | Nav pārbaudīts |
 | Atrastās kļūdas un veiktie labojumi | Nav pārbaudīts |
-| Pārbaudes un pierādījumu faili | Nav aizpildīts |
+| Pārbaudes un pierādījumu faili | `evidence/windows-checks.txt` (pēc pārbaudes) |
 | Atbilstība pieņemšanas kritērijiem | Nav pārbaudīta |
 
 ## Secinājumi
 
-Aizpildīt pēc eksperimenta: kur AI palīdzēja, kur kļūdījās un kāda cilvēka pārbaude bija nepieciešama.
+Aizpildīt pēc Windows pārbaudes.
